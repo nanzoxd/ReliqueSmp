@@ -1,0 +1,40 @@
+<section class="page" id="page-strength">
+
+<div class="docwrap" style="margin-top:0">
+<header class="phead glass"><div class="phead-copy"><h1>Strength SMP</h1><p class="lede">Pick a weapon, build your strength score and unlock its passive and ultimate abilities.</p></div><div class="sxbot" aria-hidden="true"><div class="b3" id="sxB3"></div></div></header>
+<div class="sx" id="sx">
+  <div class="sxh">
+    <div>
+      <h2 style="margin-top:34px">How it works</h2>
+      <p class="lede">Your strength score decides what your weapon can do. Lose it and you lose your edge, so every kill and every death counts.</p>
+      <div class="sxcs"><span class="sxc">/strength<small>your score and weapon</small></span><span class="sxc">/ability<small>fire your ultimate</small></span><span class="sxc">/withdraw &lt;n&gt;<small>cash out strength tokens</small></span><span class="sxc">/strengthsmp recipes<small>in-game recipe book</small></span><span class="sxc">/strengthsmp controls<small>toggle Shift+F trigger</small></span></div>
+    </div>
+    <div class="gauge">
+            <div class="val" id="gv">0</div>
+      <div class="state" id="gs"></div>
+      <input type="range" id="gr" min="-3" max="8" value="0" aria-label="Strength score">
+      <div class="ticks" id="gt"></div>
+      <div class="zones" id="gz"><span style="background:#2a3a5c;--zc:#58a">Below 0</span><span style="background:#2f6fc0;--zc:#7ecbff">0 to +4</span><span style="background:#5cb5fc;color:#04122a;--zc:#bfe3ff">+5</span><span style="background:#b8860b;--zc:#fc3">Monarch</span></div>
+    </div>
+  </div>
+
+  <h2>The arsenal</h2>
+  <p class="sub">Twelve weapons, one for each fighter. Pick one, then land hits in the simulator to see how its ultimate charges, runs and cools down.</p>
+  <div class="rail" id="rail" role="tablist" aria-label="Weapons"></div>
+  <div class="stage" id="stage" role="tabpanel" aria-live="polite"></div>
+
+  <h2>Custom recipes</h2>
+  <p class="sub">Three crafting recipes ship with Strength SMP. Hover a slot to see the item.</p>
+  <div class="recs rc-scope" id="recs"></div>
+
+  <h2>Crown and hammer</h2>
+  <p class="sub">Two server-wide titles that change who is hunted.</p>
+  <div class="king">
+    <div class="kc"><h3>The Monarch</h3><ul><li>Starts at +5 strength and gains +1 every real day, up to +8</li><li>Wears a bound crown and glows gold</li><li>Whoever kills the Monarch takes the crown and the title</li><li>The dethroned Monarch drops to 0 strength</li><li>Admins use <span class="sxmc">/monarch random|set|clear|info</span></li></ul></div>
+    <div class="kc bh"><h3>The Ban Hammer</h3><ul><li>An unbreakable mace made from a Mace and a Dragon Egg</li><li>Anyone it kills is permanently banned</li><li>Only one can ever be crafted</li><li>Crafting it is announced to the whole server</li><li>Players with the bypass permission cannot be banned by it</li></ul></div>
+  </div>
+</div>
+</div>
+<div class="tip" id="sxTip"></div>
+<script src="/scripts/legacy/11-inline.js"></script>
+</section>

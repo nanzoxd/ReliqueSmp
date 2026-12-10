@@ -1,0 +1,1 @@
+try{var t=localStorage.getItem('relique-theme')||'amoled';if(t==='amoled'||t==='halloween')document.documentElement.setAttribute('data-theme','amoled')}catch(e){document.documentElement.setAttribute('data-theme','amoled')}

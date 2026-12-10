@@ -1,0 +1,37 @@
+<section class="page" id="page-health">
+  <div class="docwrap" style="margin-top:0">
+    <header class="phead glass">
+      <div class="phead-copy"><h1>Server Pulse</h1><p class="lede">How Relique is running right now and how it has been running: speed, memory, load, players, restarts and outages.</p></div>
+    </header>
+    <div class="glass pl-hero" id="pl-hero"><div class="pl-none">Reading the server&hellip;</div></div>
+    <div class="pl-tool">
+      <div class="pl-chipset" id="pl-range" role="group" aria-label="Time window">
+        <button type="button" class="pl-chip" data-hr="1" aria-pressed="true">1 hour</button>
+        <button type="button" class="pl-chip" data-hr="6" aria-pressed="false">6 hours</button>
+        <button type="button" class="pl-chip" data-hr="24" aria-pressed="false">1 day</button>
+        <button type="button" class="pl-chip" data-hr="48" aria-pressed="false">2 days</button>
+      </div>
+      <div class="pl-actions">
+        <span class="pl-live"><i class="pl-dot wait" id="pl-dot"></i><span id="pl-livetxt">Connecting&hellip;</span></span>
+        <button type="button" class="pl-act" id="pl-freeze">Freeze</button>
+        <button type="button" class="pl-act" id="pl-refresh">Update now</button>
+        <button type="button" class="pl-act" id="pl-csv">Download data</button>
+      </div>
+    </div>
+    <div class="glass pl-ribbon" id="pl-ribbon" hidden></div>
+    <div class="pl-stage">
+      <div class="glass pl-main">
+        <div class="pl-chipset" id="pl-chips" role="group" aria-label="Metric"></div>
+        <div class="pl-mh"><h3 id="pl-mt"></h3><span id="pl-ms"></span></div>
+        <div class="pl-plot" id="pl-plot" tabindex="0" aria-label="Metric chart, use the arrow keys to move along it"></div>
+        <div class="pl-read" id="pl-read"></div>
+      </div>
+      <div class="pl-tiles" id="pl-tiles"></div>
+    </div>
+    <div class="pl-two">
+      <div class="glass pl-card" id="pl-records"></div>
+      <div class="glass pl-card" id="pl-log"></div>
+    </div>
+    <p class="pl-note" id="pl-foot"></p>
+  </div>
+</section>

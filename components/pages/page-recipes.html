@@ -1,0 +1,24 @@
+<section class="page" id="page-recipes">
+  <div class="docwrap rc-scope rcwrap" id="rc-root" style="margin-top:0">
+    <header class="phead glass">
+      <div class="phead-copy"><h1>Custom recipes</h1><p class="lede">Every custom crafting recipe on Relique. Hover or focus a slot to inspect the item.</p></div>
+      
+    </header>
+    <div class="lb-bar rc-tabbar">
+      <div class="lb-tabs" role="tablist" aria-label="Recipe type">
+        <button type="button" class="lb-tab" role="tab" id="rc-tab-std" aria-controls="rc-pane-std" aria-selected="true" data-title="Custom recipes" data-lede="Every custom crafting recipe on Relique. Hover or focus a slot to inspect the item."><img class="lb-tab-ico ico-c" src="/assets/img/embedded-29163f26.png" alt="">Recipes</button>
+        <button type="button" class="lb-tab" role="tab" id="rc-tab-charm" aria-controls="rc-pane-charm" aria-selected="false" data-title="Effect Recipes" data-lede="Crafting recipes for all 13 Infuse SMP effects. Hover or focus a slot to inspect the item."><img class="lb-tab-ico pix" src="/assets/img/embedded-562434a3.png" alt="">Effect Recipes</button>
+      </div>
+    </div>
+    <div style="height:28px"></div>
+    <div class="rc-toolbar">
+      <input id="rc-q" class="rc-search" type="search" placeholder="Search item or ingredient..." aria-label="Search recipes" autocomplete="off" spellcheck="false">
+      <label class="rc-toggle"><input id="rc-nums" type="checkbox"><span class="rc-cb"></span>Slot numbers</label>
+      <span class="rc-count" id="rc-count" aria-live="polite"></span>
+    </div>
+    <p class="rc-live" id="rc-live" role="status"></p>
+    <div id="rc-pane-std" role="tabpanel" aria-labelledby="rc-tab-std"><div class="rc-list" id="rc-list"></div></div>
+    <div id="rc-pane-charm" role="tabpanel" aria-labelledby="rc-tab-charm" hidden><div class="rc-list" id="rc-list-charm"></div></div>
+    <p class="note">Recipes are subject to change — check back if a recipe isn't working the way you expect.</p>
+  </div>
+</section>

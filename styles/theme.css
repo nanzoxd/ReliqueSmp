@@ -1,0 +1,267 @@
+/* Relique SMP – design layer. Loaded after legacy.css, so it wins at equal specificity.
+   Palette: #EAFFFF  #C2E8FF  #7298AF  #365C73  #042A41  #004671 */
+@font-face{font-family:'Block Blueprint';src:url('/fonts/BlockBlueprint.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'Retro Gaming';src:url('/fonts/RetroGaming.ttf') format('truetype');font-display:swap}
+
+:root,html[data-theme]{
+  --c-mist:#EAFFFF; --c-ice:#C2E8FF; --c-steel:#7298AF; --c-slate:#365C73; --c-deep:#042A41; --c-ocean:#004671;
+  --bg:var(--c-deep); --panel:rgba(4,42,65,.62); --panel2:rgba(0,70,113,.34);
+  --border:rgba(194,232,255,.16); --edge:rgba(194,232,255,.20);
+  --ice-1:var(--c-mist); --ice-2:var(--c-ice); --ice-3:var(--c-steel); --ice-4:var(--c-slate);
+  --glow:var(--c-ice); --text:var(--c-ice); --muted:var(--c-steel);
+  --gold-1:var(--c-ice); --gold-2:var(--c-steel);
+  --glass:linear-gradient(180deg,rgba(0,70,113,.30),rgba(4,42,65,.62));
+  --font-d:'Block Blueprint','Minecraft',system-ui,sans-serif;
+  --font-b:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-px:'Retro Gaming','Minecraft',monospace;
+  --r-lg:18px; --r-md:12px; --space:clamp(20px,3vw,40px);
+}
+html{background:var(--c-deep)}
+body{font-family:var(--font-b);color:var(--c-ice);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;background:var(--c-deep)}
+
+/* Typography: Block Blueprint for headings, Onest for reading, Retro Gaming for small data */
+h1,h2,h3,.hx-h,.hx-title,.cd-title,.section-title,.phead h1{font-family:var(--font-d);font-weight:400;letter-spacing:.01em;line-height:1.15;color:var(--c-mist)}
+.hx-title{font-size:clamp(2.2rem,5.6vw,4.4rem)}
+.hx-h{font-size:clamp(1.5rem,2.6vw,2.2rem)}
+.hx-sub,.lede,.hx-lede{color:var(--c-steel);max-width:62ch}
+.hx-lede{color:var(--c-ice);font-size:clamp(1rem,1.5vw,1.15rem)}
+.hx-stats b,.rl-glance b,.hx-ladder span,.cd-go,.hx-k{font-family:var(--font-px)}
+.hx-accent{color:var(--c-ice)}
+
+/* Background: landscape photo behind everything, tinted with the palette for legibility */
+.rq-bgart{background:var(--c-deep) url('/assets/backgrounds/landscape.jpg') center/cover no-repeat fixed!important;opacity:1!important;filter:saturate(.85)}
+.rq-bgart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,42,65,.55),rgba(4,42,65,.82) 60%,rgba(4,42,65,.94))}
+html[data-theme="amoled"] .rq-bgart{opacity:1!important;filter:saturate(.7) brightness(.8)}
+.hx-hero-img{background:url('/assets/backgrounds/hero-night.jpg') center/cover no-repeat!important}
+.stars,.star-fall,.ice-snow{opacity:.45}
+
+/* Minecraft clouds: slow drift across the home hero */
+.hx-hero{isolation:isolate}
+.hx-hero::before{content:none!important}
+.hx-clouds{position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:url('/assets/backgrounds/clouds.jpg') 0 0/cover repeat-x;mix-blend-mode:screen;opacity:.32;
+  -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent);
+  animation:cloudDrift 240s linear infinite}
+@keyframes cloudDrift{to{background-position:-1600px 0}}
+
+/* Panels, nav, buttons */
+.glass,.hx-tile,.hx-note,.hx-elo,.hx-discord,.rsec,.phead,.toc,.rule-search,.cd{
+  background:var(--glass);border:1px solid var(--border);border-radius:var(--r-lg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav{background:rgba(4,42,65,.78);border-bottom:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav-links a{font-family:var(--font-b);font-weight:500;color:var(--c-steel);transition:color .2s}
+.nav-links a:hover,.nav-links a.active,.nav-links a[aria-current]{color:var(--c-mist)}
+.brand img{height:36px;width:auto;object-fit:contain}
+.hx-logo img{width:min(340px,70vw);height:auto}
+.btn{font-family:var(--font-b);font-weight:600;border-radius:12px;transition:transform .2s,background .2s,border-color .2s}
+.btn.primary{background:var(--c-ice);color:var(--c-deep);border:1px solid var(--c-mist);box-shadow:0 8px 24px -10px rgba(194,232,255,.55)}
+.btn.primary:hover{background:var(--c-mist);transform:translateY(-1px)}
+.btn.ghost{background:rgba(0,70,113,.35);color:var(--c-mist);border:1px solid var(--edge)}
+.btn.ghost:hover{border-color:var(--c-ice)}
+:focus-visible{outline:2px solid var(--c-mist);outline-offset:3px}
+
+/* Moving cards: one size, one rhythm, calm motion */
+.cd{padding:26px;min-height:300px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6);transition:border-color .3s,transform .3s}
+.cd-title{font-size:1.5rem}
+.cd-text{font-family:var(--font-b);font-size:.95rem;color:var(--c-ice);opacity:.85;line-height:1.55}
+.cd-art{background-size:cover;background-position:center;opacity:.45;filter:saturate(.7) hue-rotate(-8deg)}
+.cd::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,42,65,.2),rgba(4,42,65,.88))}
+.cd-ico{background:rgba(0,70,113,.5);border:1px solid var(--edge);border-radius:12px}
+.cd-go{font-size:.7rem;color:var(--c-mist)}
+.rqc-slide{transition:opacity .5s ease,transform .5s ease}
+.rqc-btn{border:1px solid var(--edge);background:rgba(0,70,113,.4);color:var(--c-mist);border-radius:50%}
+.rqc-btn:hover{background:var(--c-ocean)}
+
+/* Cutouts: item/recipe/charm icons are pixel art – keep them cropped to their frame, crisp and centred */
+.rl-ico,.art-logo,.rc-gui img,[class*="rc-"] img,[class*="recipe"] img,[class*="charm"] img,[class*="cut"] img{
+  object-fit:contain;object-position:center;image-rendering:pixelated;image-rendering:crisp-edges;max-width:100%}
+.rc-gui [class*="slot"],[class*="recipe"] [class*="slot"],[class*="cut"]{overflow:hidden;display:grid;place-items:center}
+
+/* Consistent page rhythm */
+.hx-sec,.hx-elo,.hx-discord{width:100%;box-sizing:border-box}
+.hx-sec{padding-block:clamp(28px,4vw,56px)}
+.hx-grid,.hx-notes{gap:var(--space)}
+.rsec{padding:clamp(20px,3vw,32px)}
+
+/* Mobile */
+@media (max-width:720px){
+  body{font-size:15px}
+  .hx-title{font-size:clamp(1.9rem,9vw,2.6rem)}
+  .cd{min-height:260px;padding:20px}
+  .hx-clouds{opacity:.26}
+}
+@media (prefers-reduced-motion:reduce){.hx-hero::before{animation:none}.rqc-slide,.cd,.btn{transition:none}}
+
+/* ---- Overrides for stubborn legacy rules ---- */
+h1,h2,h3,.hx-h,.hx-title,.cd-title,.section-title,.phead h1,.hx-hero h1{font-family:var(--font-d)!important;letter-spacing:.02em!important;font-weight:400!important}
+.hx-title{line-height:1.12!important;color:var(--c-mist)!important}
+.hx-title .hx-accent,.hx-accent{color:var(--c-ice)!important;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+.hx-hero{background:linear-gradient(135deg,rgba(0,70,113,.55),rgba(4,42,65,.9))!important;border:1px solid var(--edge)!important;border-radius:24px!important;overflow:hidden}
+.hx-hero::after{background:linear-gradient(90deg,rgba(4,42,65,.88),rgba(4,42,65,.35) 55%,rgba(4,42,65,.05))!important}
+.hx-hero-img{inset:0!important;opacity:.7;filter:saturate(.8)}
+.nav{background:rgba(4,42,65,.8)!important;border:1px solid var(--border)!important}
+.btn.primary{background:var(--c-ice)!important;color:var(--c-deep)!important}
+.btn.ghost{background:rgba(0,70,113,.4)!important;color:var(--c-mist)!important;border:1px solid var(--edge)!important}
+.hx-stats span,.hx-k{color:var(--c-steel)!important}
+.cd,.hx-tile,.hx-note,.hx-elo,.hx-discord,.rsec,.phead{background:var(--glass)!important;border-color:var(--border)!important}
+
+/* Hero card uses the night-sky image; keep clouds subtle so the stars stay visible */
+.hx-hero-img{opacity:.9!important;filter:none!important}
+.hx-clouds{opacity:.18!important}
+.hx-hero::after{background:linear-gradient(90deg,rgba(4,42,65,.8),rgba(4,42,65,.3) 55%,rgba(4,42,65,0))!important}
+
+/* Hero card: just the Minecraft cloud image, static (no drift, parallax, particles or overlays) */
+.hx-hero{background:#2a5db0 url('/assets/backgrounds/clouds.jpg') center/cover no-repeat!important}
+.hx-hero-img,.hx-clouds,.hx-fx{display:none!important}
+.hx-hero::before,.hx-hero::after{content:none!important;display:none!important}
+html body .hx-hero,html[data-theme] body .hx-hero,html[data-theme="amoled"] body main .hx-hero{background:#2a5db0 url('/assets/backgrounds/clouds.jpg') center/cover no-repeat!important}
+
+/* Videos: horizontal carousel (scripts/video-carousel.js adds the arrows) */
+#hx-videos .vd-grid{display:flex!important;grid-template-columns:none!important;overflow-x:auto;gap:22px;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:4px 2px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#hx-videos .vd-grid::-webkit-scrollbar{display:none}
+#hx-videos .vd-tile{flex:0 0 min(86%,420px);scroll-snap-align:start}
+#hx-videos .vd-card,#hx-videos .vd-frame{border-radius:var(--r-lg);border-color:var(--border)}
+#hx-videos .vd-ctrl{display:flex;gap:10px}
+#hx-videos .rqc-btn:disabled{opacity:.35;cursor:default}
+.hx-sec{scroll-margin-top:110px}
+
+/* =====================================================================
+   CARD SYSTEM  – one set of tokens for every card on the site
+   radius 18 · padding 24 · 1px border · quiet shadow · lift only on links
+   ===================================================================== */
+:root{--card-bg:linear-gradient(180deg,rgba(0,70,113,.34),rgba(4,42,65,.72));--card-border:rgba(194,232,255,.16);--card-border-hi:rgba(194,232,255,.42);
+  --card-shadow:inset 0 1px 0 rgba(234,255,255,.06),0 18px 36px -24px rgba(0,0,0,.7);--card-pad:clamp(18px,2.4vw,26px)}
+
+/* Hero card: copy left, framed image right */
+html body .hx-hero,html[data-theme] body .hx-hero,html[data-theme="amoled"] body main .hx-hero{
+  background:linear-gradient(135deg,rgba(0,70,113,.72),rgba(4,42,65,.94)) , #042A41 url('/assets/backgrounds/clouds.jpg') center/cover no-repeat!important;background-blend-mode:normal,soft-light;
+  display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;
+  padding:clamp(24px,4.5vw,56px)!important;min-height:0!important;border:1px solid var(--card-border)!important;border-radius:24px!important;box-shadow:var(--card-shadow)}
+.hx-hero .hx-copy{max-width:none;padding:0;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.hx-hero .hx-logo{width:min(210px,52vw);margin:0}
+.hx-pill{display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--card-border-hi);border-radius:999px;background:rgba(194,232,255,.08);color:var(--c-mist);font:600 .78rem/1.2 var(--font-b)}
+.hx-hero .hx-title{margin:0;font-size:clamp(1.9rem,4vw,3.2rem)!important}
+.hx-hero .hx-lede{margin:0;max-width:46ch}
+.hx-hero .hx-cta{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 0}
+.hx-hero .hx-stats{display:flex;gap:clamp(20px,3vw,36px);margin:8px 0 0;padding-top:18px;border-top:1px solid var(--card-border);width:100%}
+.hx-shot{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--card-border-hi);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);aspect-ratio:4/3;background:var(--c-deep)}
+.hx-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.hx-shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(234,255,255,.08);background:linear-gradient(180deg,transparent 60%,rgba(4,42,65,.55));pointer-events:none}
+@media (max-width:900px){
+  html body .hx-hero,html[data-theme] body .hx-hero,html[data-theme="amoled"] body main .hx-hero{grid-template-columns:1fr}
+  .hx-shot{order:-1;aspect-ratio:16/9}
+}
+
+/* Shared surface for every card */
+html body :is(.hx-tile,.hx-note,.hx-elo,.hx-discord,.cd,.rsec,.phead,.toc,.rule-search,.vd-card){
+  background:var(--card-bg)!important;border:1px solid var(--card-border)!important;border-radius:18px!important;box-shadow:var(--card-shadow)!important;box-sizing:border-box}
+html body :is(.hx-tile,.hx-note,.hx-elo,.hx-discord,.cd){padding:var(--card-pad)!important;min-width:0;overflow:hidden}
+html body :is(.hx-tile,.hx-note,.hx-elo,.hx-discord,.cd) *{min-width:0}
+.hx-tile-art,.cd-art{opacity:.22!important}   /* artwork stays a quiet texture, never competes with text */
+
+/* Link cards: lift + brighter border only when they are clickable */
+a.cd,.hx-discord,.vd-card{transition:border-color .25s,transform .25s,box-shadow .25s}
+a.cd:hover,.hx-discord:hover,.vd-card:hover{border-color:var(--card-border-hi)!important;transform:translateY(-2px)}
+.is-active .cd{border-color:var(--card-border-hi)!important}
+
+/* Server information: 12-column grid, equal-height rows */
+.hx-grid{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}
+.hx-grid>.hx-tile{grid-column:span 4;display:flex;flex-direction:column;gap:8px;justify-content:flex-start;margin:0}
+.hx-grid>.hx-status{grid-column:span 7}
+.hx-grid>.hx-type{grid-column:span 5}
+.hx-tile .hx-tico{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--card-border);border-radius:10px;background:rgba(194,232,255,.06);color:var(--c-ice);flex:none}
+.hx-tile .hx-tico svg{width:18px;height:18px}
+.hx-k{font-size:.7rem;letter-spacing:.03em;color:var(--c-steel)!important}
+.hx-v{font-family:var(--font-b)!important;font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--c-mist)}
+.hx-v-long{font-size:.98rem;font-weight:500;color:var(--c-ice)}
+.hx-notes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.hx-note{display:flex;gap:14px;align-items:flex-start;font-size:.95rem;line-height:1.6;color:var(--c-ice)}
+
+/* Elo + Discord */
+.hx-elo h2{margin:0 0 10px}
+.hx-elo p{max-width:70ch;color:var(--c-ice)}
+.hx-ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.hx-ladder li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--card-border);border-radius:12px;background:rgba(4,42,65,.5)}
+.hx-discord{display:flex!important;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hx-discord p{margin:6px 0 0;max-width:56ch;color:var(--c-ice)}
+
+/* Carousel cards: identical height, text clamped, button pinned to the bottom */
+.cd{min-height:260px!important;height:100%;justify-content:space-between;gap:16px}
+.cd-body{display:flex;flex-direction:column;gap:8px}
+.cd-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cd-go{align-self:flex-start;padding:8px 14px;border:1px solid var(--card-border);border-radius:999px;background:rgba(0,70,113,.4)}
+.rqc-slide{opacity:.7}
+.rqc-slide.is-active{opacity:1}
+
+/* Tablet / mobile */
+@media (max-width:1000px){
+  .hx-grid>.hx-status,.hx-grid>.hx-type{grid-column:span 12}
+}
+@media (max-width:640px){
+  .hx-grid{gap:12px}
+  .hx-grid>.hx-tile{grid-column:span 12}
+  .hx-notes{grid-template-columns:1fr}
+  .hx-discord .btn{width:100%;justify-content:center}
+  .cd{min-height:230px!important}
+}
+.hx-st-top{flex-wrap:wrap;margin-bottom:12px}
+.hx-st-txt{flex:1 1 160px;display:flex;flex-direction:column;gap:2px}
+.hx-st-motd{font-family:var(--font-b)!important;font-size:1rem;font-weight:600;color:var(--c-mist)}
+.hx-pcr{flex:none;margin-left:auto}
+.hx-ips{display:flex;flex-wrap:wrap;gap:10px}
+.hx-ip{border:1px solid var(--card-border);border-radius:12px;background:rgba(4,42,65,.55)}
+
+/* ---- Leaderboard: Joined players ---- */
+html body .jn{padding:var(--card-pad);border-radius:18px;background:var(--card-bg);border:1px solid var(--card-border);box-shadow:var(--card-shadow)}
+.jn-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+html body .jn-card{aspect-ratio:auto;min-height:150px;justify-content:center;gap:8px;padding:16px 10px 14px;border-radius:14px;background:rgba(4,42,65,.55)!important;border:1px solid var(--card-border);transition:border-color .2s,transform .2s}
+html body .jn-card:hover{border-color:var(--card-border-hi);transform:translateY(-2px)}
+.jn-card .av{width:52px;height:52px;border-radius:12px;image-rendering:pixelated}
+.jn-n{font-family:var(--font-b);font-size:.92rem;font-weight:600;color:var(--c-mist)}
+.jn-stats{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;justify-content:center;font-family:var(--font-b);font-size:.7rem;color:var(--c-steel)}
+.jn-elo{padding:2px 8px;border-radius:999px;background:rgba(194,232,255,.12);color:var(--c-mist);font-size:.74rem}
+.jn-pg{border:1px solid var(--card-border);background:rgba(0,70,113,.4);color:var(--c-mist)}
+
+/* ---- Leaderboard: Teams (symmetric: equal columns, equal cards, equal member chips) ---- */
+.tm-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+html body .tm-card{display:flex;flex-direction:column;gap:12px;padding:var(--card-pad);margin:0;background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;box-shadow:var(--card-shadow)}
+.tm-head{margin:0}
+.tm-name{font-family:var(--font-d);font-size:1.05rem;color:var(--c-mist)}
+.tm-ct{font-family:var(--font-px);font-size:.7rem;color:var(--c-steel)}
+.tm-stat{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.82rem;margin:0}
+.tm-score{margin-left:auto;color:var(--c-ice)}
+.tm-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
+.tm-chip{display:flex;align-items:center;gap:8px;min-width:0;min-height:40px;padding:6px 10px;border-radius:12px}
+.tm-chip-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.86rem}
+.tm-measures{margin:0}
+@media (min-width:900px){.tm-card:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 8px);justify-self:center}}
+@media (max-width:899px){.tm-grid{grid-template-columns:1fr}}
+@media (max-width:420px){.tm-members{grid-template-columns:1fr}}
+
+/* ---- Hero card background: graded pixel-art city (animated GIF) with a palette tint for legibility ---- */
+html body .hx-hero,html[data-theme] body .hx-hero,html[data-theme="amoled"] body main .hx-hero{
+  background:linear-gradient(90deg,rgba(4,42,65,.74),rgba(4,42,65,.32) 60%,rgba(4,42,65,.08)),#042A41 url('/assets/backgrounds/city-night.gif') center/cover no-repeat!important;
+  image-rendering:pixelated}
+@media (max-width:900px){
+  html body .hx-hero,html[data-theme] body .hx-hero,html[data-theme="amoled"] body main .hx-hero{
+    background:linear-gradient(180deg,rgba(4,42,65,.2),rgba(4,42,65,.78) 55%),#042A41 url('/assets/backgrounds/city-night.gif') center/cover no-repeat!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html body .hx-hero,html[data-theme] body .hx-hero,html[data-theme="amoled"] body main .hx-hero{
+    background-image:linear-gradient(90deg,rgba(4,42,65,.74),rgba(4,42,65,.32) 60%,rgba(4,42,65,.08)),url('/assets/backgrounds/city-night-still.png')!important}
+}
+
+/* Sidebar rail: match the site palette (deep navy > ocean > slate) instead of the old bright blue */
+@media (min-width:600px){
+  html.rq-home .rq-rail,
+  html.rq-home[data-theme="amoled"] .rq-rail{
+    background:linear-gradient(180deg,var(--c-deep) 0%,#05395a 55%,var(--c-ocean) 100%)!important;
+    border-right:1px solid var(--edge)!important;
+    box-shadow:8px 0 40px -22px rgba(0,70,113,.55)!important}
+}
+.rq-rbrand img{filter:drop-shadow(0 0 10px rgba(194,232,255,.30))}
+.rq-rnav a{color:var(--c-mist)}
+.rq-rnav a::before{background:var(--c-ice);box-shadow:0 0 12px rgba(194,232,255,.7)}
+.rq-sep{background:linear-gradient(90deg,transparent,rgba(194,232,255,.4),transparent)}
+.rq-tile{color:var(--c-deep);background:var(--c-ice)}
+.rq-tile:hover,.rq-tile:focus-visible{background:var(--c-mist);box-shadow:0 8px 20px -8px rgba(194,232,255,.7)}
+.rq-tile[data-tip]::after{background:rgba(4,42,65,.96);border-color:var(--edge);color:var(--c-mist)}

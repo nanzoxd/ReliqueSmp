@@ -1,0 +1,119 @@
+<section class="page" id="page-ranked">
+
+<div class="docwrap rk" style="margin-top:0" id="rk-root">
+  <header class="phead glass"><div class="phead-copy"><h1>Ranked SMP</h1><p class="lede">A competitive survival server where every fight moves your Elo and ranks #1 to #30 are won in combat.</p></div>
+    <div class="lb-tabs rk-tabs" role="tablist" aria-label="Ranked SMP view"><button type="button" class="lb-tab" role="tab" id="rk-tab-info" aria-selected="true">Overview</button><button type="button" class="lb-tab" role="tab" id="rk-tab-players" aria-selected="false"><img class="rk-trophy" alt="" width="22" height="22" src="/assets/img/embedded-d327ecd1.png"><span>Ranked players</span> <span class="ct" id="rk-ct">0</span></button></div></header>
+  <div class="docwrap" id="rk-overview"><div class="docbody">
+
+    <section class="rsec glass rv" id="s-ranked-overview">
+      <h2 class="section-title">What is Ranked SMP?</h2>
+      <p class="rk-lead">On Ranked SMP every player holds a numbered rank from #1 to #30, and a lower number is stronger. Your rank decides how many hearts you have, how fast you earn XP, how long your potions last and how much extra storage you can open with /inv. Nobody earns a rank by playing longer. You take it from someone else.</p>
+      <div class="steps rk-four">
+        <div class="step"><i>1</i><h3>Ranks #1 to #30</h3><p>Ranks are dealt out when a season starts. Players who join later receive any ranks that are left over. Everyone without a rank is unranked, with 10 hearts and no bonuses.</p></div>
+        <div class="step"><i>2</i><h3>Kill to take a rank</h3><p>Killing a player steals their rank. There is no limit on how far apart the two ranks are, and no cooldown between steals.</p></div>
+        <div class="step"><i>3</i><h3>Stay online</h3><p>A rank holder who stays offline for 2 days loses the rank. It goes to a random online player who has no rank yet.</p></div>
+        <div class="step"><i>4</i><h3>Perks scale with rank</h3><p>Hearts, XP gain, potion duration and extra slots shrink one step at a time from #1 down to #30. Slide through them in the explorer below.</p></div>
+      </div>
+      <p class="rk-note">Your rank is announced as a tag like [#7] in join, leave and death messages. Every fight also moves your Elo rating, and the top 20 players by Elo are listed live on the Activity page.</p>
+    </section>
+
+    <section class="rsec glass rv" id="s-ranked-hammer">
+      <h2 class="section-title">The Hierarchy Hammer</h2>
+      <p class="rk-lead">The Hierarchy Hammer is the weapon built for ranked fights. It dashes you into your target and rewards you for landing hit after hit without missing.</p>
+      <div class="rk-ham" style="margin-top:22px">
+        <div class="rk-left">
+          <div class="rk-itemrow"><div class="rk-slot"><i class="rk-px" style="background-image:var(--a-mace)"></i></div></div>
+          <div class="rk-tt mc" role="img" aria-label="Item tooltip for the Hierarchy Hammer">
+            <span class="nm"><span style="color:#f2bc45">ʜ</span><span style="color:#f2bf4b">ɪ</span><span style="color:#f2c151">ᴇ</span><span style="color:#f2c456">ʀ</span><span style="color:#f2c65c">ᴀ</span><span style="color:#f2c962">ʀ</span><span style="color:#f2cc68">ᴄ</span><span style="color:#f2cb6b">ʜ</span><span style="color:#f2d173">ʏ</span> <span style="color:#f2d67f">ʜ</span><span style="color:#f2d985">ᴀ</span><span style="color:#f2db8b">ᴍ</span><span style="color:#f2db90">ᴍ</span><span style="color:#f2b096">ᴇ</span><span style="color:#f2b39c">ʀ</span></span>
+            <p>A powerful hammer that manifested as a result of improper judgement</p>
+            <p><span class="g">SENTENCING</span> <span class="w">RMB</span><br>Launch forward, allowing you to initiate hits with the weapon. This dash will stop cooldown when a successful hit is initiated. Missing an attack will put it on cooldown.</p>
+            <p><span class="g">VERDICT</span><br>After hitting 3 consecutive hits without missing, your next hit is empowered.</p>
+          </div>
+          <ul class="rk-chips">
+            <li>Streak <b>3 smashes</b></li><li>Reset <b>5 s</b></li><li>Miss cooldown <b>10 s</b></li><li>Verdict cooldown <b>30 s</b></li><li>Verdict damage <b>20 hearts</b></li>
+          </ul>
+        </div>
+        <ol class="rk-flow">
+          <li><b class="ic mc">RMB</b><div><h3>Sentencing: the dash</h3><p>Right-click to launch forward and start a hit. <b>Land the hit</b> and the dash cooldown stops, so you can dash again straight away. <b>Miss</b> and the dash goes on a 10 second cooldown.</p></div></li>
+          <li><b class="ic mc">x3</b><div><h3>Build a streak</h3><p>Every hit made while falling at least 1.5 blocks counts as a smash and deals normal mace smash damage. Three smashes in a row without a miss charge your next hit. The streak resets after 5 seconds without a smash.</p></div></li>
+          <li><b class="ic mc">40</b><div><h3>Verdict: the empowered hit</h3><p>The fourth hit deals <b>40 damage, which is 20 hearts</b>. That is a full health bar for a #1 ranked player. After a Verdict the hammer is on a 30 second cooldown.</p></div></li>
+        </ol>
+      </div>
+      <p class="rk-note">The hammer cannot be stored in chests, barrels, shulker boxes, hoppers or /inv. It can be dropped. If you die holding it, a skull of ash and smoke rises where you fell for 5 seconds. Staff hand it out with /rsmp give hammer. The server also has a Diamond Spear with Lunge III that never breaks, and a Dragon Egg whose carrier shows on everyone's locator bar.</p>
+    </section>
+
+    <section class="rsec glass rv" id="s-ranked-explorer">
+      <h2 class="section-title">Rank explorer</h2>
+      <p class="rk-lead">Slide from rank #1 to #30. The hearts, XP bar, potion timer and /inv chest below change to match what that rank gets.</p>
+      <div class="rk-ex" style="margin-top:22px">
+        <div class="rk-ctl">
+          <div>
+            <label class="rk-lab" for="rk-range">Choose a rank</label>
+            <div class="rk-top"><span class="rk-big mc" id="rk-n">#1</span><span class="rk-tag mc" id="rk-tag">[#1] <em>Steve</em></span></div>
+          </div>
+          <div>
+            <label class="rk-lab" for="rk-search">Search a rank</label>
+            <div class="rk-sw"><span class="rk-hash mc" aria-hidden="true">#</span><input class="rk-search mc" id="rk-search" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="1 to 30" aria-describedby="rk-sm"><button type="button" class="rk-go" id="rk-go">Go</button></div>
+            <p class="rk-sm" id="rk-sm" aria-live="polite">Type a rank number to jump to it, or use the slider.</p>
+          </div>
+          <div>
+            <input class="rk-range" id="rk-range" type="range" min="1" max="30" step="1" value="1" aria-valuetext="Rank 1">
+            <div class="rk-scale" aria-hidden="true"><span>#1</span><span>#10</span><span>#20</span><span>#30</span></div>
+            <div class="rk-jump" id="rk-jump" role="group" aria-label="Jump to a rank"></div>
+          </div>
+          <dl class="rk-feat" aria-live="polite">
+            <div><dt>Hearts</dt><dd class="mc" id="f-h"></dd><dd class="sub" id="f-hs"></dd></div>
+            <div><dt>XP gain</dt><dd class="mc" id="f-x"></dd><dd class="sub" id="f-xs"></dd></div>
+            <div><dt>Potion duration</dt><dd class="mc" id="f-p"></dd><dd class="sub" id="f-ps"></dd></div>
+            <div><dt>Extra /inv slots</dt><dd class="mc" id="f-s"></dd><dd class="sub" id="f-ss"></dd></div>
+          </dl>
+        </div>
+        <div class="rk-screen" id="rk-screen">
+          <div class="rk-effrow"><div class="rk-eff"><div class="rk-effbox rk-px"><i class="rk-px"></i></div><span class="rk-efft mc" id="rk-efft">3:00</span></div></div>
+          <div class="rk-gui rk-px"><span class="rk-gt mc" style="top:calc(var(--u)*6)">Extra Inventory</span><div class="rk-grid" id="rk-grid"></div></div>
+          <div class="rk-hud">
+            <div class="rk-hearts" id="rk-hearts"></div>
+            <span class="rk-xpl mc" id="rk-xpl">XP x3.00</span>
+            <div class="rk-xp rk-px"><i id="rk-xpf"></i></div>
+            <div class="rk-hot rk-px"><i class="rk-px" style="left:calc(var(--u)*3);background-image:var(--a-mace)"></i><i class="rk-px" style="left:calc(var(--u)*23);background-image:var(--a-spear)"></i><i class="rk-px" style="left:calc(var(--u)*163);background-image:var(--a-egg)"></i></div>
+          </div>
+          <p class="rk-cap">Barriers mark slots this rank has not unlocked. The speed timer shows a 3:00 potion drunk at this rank.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rsec glass rv" id="s-ranked-ladder">
+      <h2 class="section-title">Elo classifications</h2>
+      <p>Your rating decides your classification on the leaderboard:</p>
+      <ul class="hx-ladder">
+        <li style="--c:#9aa7bd"><b>Rookie</b><span>700+</span></li>
+        <li style="--c:#6ee7a8"><b>Combat Novice</b><span>950+</span></li>
+        <li style="--c:#7ecbff"><b>Combat Cadet</b><span>1200+</span></li>
+        <li style="--c:#c4a4ff"><b>Combat Specialist</b><span>1450+</span></li>
+        <li style="--c:#E798FF"><b>Combat Ace</b><span>1700+</span></li>
+        <li style="--c:#ff9a5c"><b>Combat Master</b><span>1950+</span></li>
+      </ul>
+    </section>
+  </div></div>
+  <div class="docwrap" id="rk-players" hidden>
+    <div class="lb-bar">
+      <div class="lb-tabs" role="tablist" aria-label="Ranked player filter">
+        <button type="button" class="lb-tab" role="tab" id="rk-f-all" aria-selected="true">All ranked</button>
+        <button type="button" class="lb-tab" role="tab" id="rk-f-on" aria-selected="false"><i class="odot"></i>Online</button>
+        <button type="button" class="lb-tab" role="tab" id="rk-f-risk" aria-selected="false">At risk</button>
+      </div>
+      <label class="lb-search"><span class="sr">Search ranked players</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="rk-q" placeholder="Search ranked players" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      </label>
+    </div>
+    <p class="lb-meta" id="rk-meta" role="status" aria-live="polite"></p>
+    <div class="lb-table glass" id="rk-table" role="table" aria-label="Ranked SMP players">
+      <div class="lb-row lb-head" role="row"><span role="columnheader"><b class="hf">Rank</b><b class="hs">#</b></span><span role="columnheader">Player</span><span role="columnheader" class="c-perk">Perks</span><span role="columnheader" class="c-p">Playtime</span><span role="columnheader" class="c-in">Inactive timer</span><span role="columnheader" class="r">Change</span></div>
+      <div id="rk-rows"></div>
+      <p class="lb-empty" id="rk-empty" hidden></p>
+    </div>
+  </div>
+</div>
+<script src="/scripts/legacy/05-inline.js"></script>
+</section>

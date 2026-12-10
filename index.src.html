@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/assets/icons/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="/scripts/legacy/01-inline.js"></script>
+<title>Relique SMP</title>
+<meta name="theme-color" content="#050a18"><meta property="og:type" content="website"><meta property="og:site_name" content="Relique SMP"><meta property="og:title" content="ReliqueSmp | Semi Private"><meta name="twitter:title" content="ReliqueSmp | Semi Private"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Relique SMP"><meta property="og:description" content="Concept × Stats × Events × Weapons&#10;&#10;IP — play.reliquesmp.fun"><meta name="twitter:description" content="Concept × Stats × Events × Weapons&#10;&#10;IP — play.reliquesmp.fun"><meta property="og:url" content="https://relique-smp.vercel.app/"><meta property="og:image" content="https://relique-smp.vercel.app//assets/social/og-wide.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="500"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://relique-smp.vercel.app//assets/social/og-wide.png"><meta name="color-scheme" content="dark">
+<meta name="description" content="Rules, kit rules, ranks, charms and custom recipes for the Relique Minecraft server.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+
+
+<script src="/scripts/data/infuse.js"></script><script src="/scripts/data/ranked.js"></script><script src="/scripts/data/strength.js"></script><script src="/scripts/data/cards.js"></script><script src="/scripts/data/weapons.js"></script><script src="/scripts/data/Bizzarre.js"></script><script src="/scripts/legacy/02-inline.js"></script><script src="/scripts/legacy/03-inline.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/styles/legacy.css">
+<link rel="stylesheet" href="/styles/theme.css">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<script src="/scripts/legacy/04-inline.js"></script>
+<div class="rq-bgart" aria-hidden="true"></div>
+<div class="ice-snow idle" aria-hidden="true"><div class="sw"><div class="sf a"></div><div class="sf b"></div></div></div>
+<div class="star-fall" aria-hidden="true"><div class="sw"><div class="sf a"></div><div class="sf b"></div></div></div>
+<div class="stars" aria-hidden="true"></div>
+<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+
+<!-- Top bar: every screen (same as index 2) -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="Relique home"><img data-m="logo" width="239" height="88" alt="" ></a>
+  <nav class="nav-links" id="navlinks" aria-label="Main" data-nav><a href="#home" data-page="home">Home</a><a href="#rules" data-page="rules">Rules</a><a href="#concept" data-page="concept">Infuse SMP S3</a><a href="#ranked" data-page="ranked">Ranked</a><a href="#cards" data-page="cards">Cards</a><a href="#weapons" data-page="weapons">Weapons</a><a href="#strength" data-page="strength">Strength</a><a href="#bizarre" data-page="bizarre">Bizarre SMP</a><a href="#recipes" data-page="recipes">Recipes</a><a href="#leaderboard" data-page="leaderboard" data-lb hidden>Activity</a><a href="#announcements" data-page="announcements">Announcements</a><a class="m-cta" href="https://discord.gg/cy3VCNRqf" target="_blank" rel="noopener"><i class="dc-ico" aria-hidden="true"></i><span>Join the Discord</span></a></nav>
+  <div class="nav-tools">
+    <button type="button" class="nav-icon-btn" id="themetoggle" aria-label="Switch theme" title="Switch theme">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      <svg class="i-pump" viewBox="0 0 24 24"><path d="M12 7.5C12 5.5 12.8 4 14.5 3" fill="none" stroke="#8bd450" stroke-width="2" stroke-linecap="round"/><path d="M12 7c-2-1.4-4.4-1.3-6.2.2C3.8 9 3 11.3 3.4 13.7c.5 3 3.2 6.3 8.6 6.3s8.1-3.3 8.6-6.3c.4-2.4-.4-4.7-2.4-6.5C16.4 5.7 14 5.6 12 7z" fill="#ff8a2a"/><path d="M8 11.5l2 2.2H6zM16 11.5l2 2.2h-4zM8.5 16.2l1.2 1 1.1-.8 1.2.8 1.1-.8 1.2 1" fill="#2a1006" stroke="#2a1006" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <a class="btn primary sm nav-cta" href="https://discord.gg/cy3VCNRqf" target="_blank" rel="noopener" aria-label="Join the Discord" title="Join the Discord"><i class="dc-ico" aria-hidden="true"></i></a>
+  <button class="nav-toggle" id="navtoggle" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</header>
+
+<!-- Sidebar: desktop + Home page only. Links scroll to Home sections. -->
+<aside class="rq-rail" id="rqRail" aria-label="Home sections">
+  <a class="rq-rbrand" href="#home" aria-label="Relique home"><img data-m="logo" width="239" height="88" alt=""></a>
+  <nav class="rq-rnav" id="rqRnav">
+    <a href="#home" data-scroll="hero">Home</a>
+    <a href="#home" data-scroll="hx-info">About</a>
+    <a href="#home" data-scroll="hx-explore">Explore</a>
+    <a href="#home" data-scroll="hx-rules">Rules</a>
+    <i class="rq-sep" aria-hidden="true"></i>
+    <a href="#home" data-scroll="hx-concept">Concept</a>
+    <a href="#home" data-scroll="hx-videos" id="rqVideosLink" hidden>Uploads</a>
+    <a href="#home" data-scroll="elo-about">Elo System</a>
+  </nav>
+  <!-- Socials: set href and remove "hidden" to show a tile. Discord is already live. -->
+  <div class="rq-tiles">
+    <a class="rq-tile" href="" target="_blank" rel="noopener" aria-label="Twitch" data-tip="Twitch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h15v10.5L15.5 18H12l-3 3v-3H5z"/><path d="M15 8v3.5M11 8v3.5"/></svg></a>
+    <a class="rq-tile" href="" target="_blank" rel="noopener" aria-label="YouTube" data-tip="YouTube" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.8 3.8 2.2-3.8 2.2z"/></svg></a>
+    <a class="rq-tile" href="" target="_blank" rel="noopener" aria-label="X" data-tip="X" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+    <a class="rq-tile" href="https://discord.gg/cy3VCNRqf" target="_blank" rel="noopener" aria-label="Discord" data-tip="Discord"><i class="dc-ico" aria-hidden="true"></i></a>
+    <a class="rq-tile" href="" target="_blank" rel="noopener" aria-label="Instagram" data-tip="Instagram" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2v.1"/></svg></a>
+  </div>
+</aside>
+
+<main id="main" tabindex="-1">
+<!-- HOME -->
+<!--@include components/pages/page-home.html-->
+
+<!-- RULES -->
+<!--@include components/pages/page-rules.html-->
+<!-- CONCEPT -->
+<!--@include components/pages/page-concept.html-->
+
+<!-- RANKED SMP (controlled by ranked.js) -->
+<!--@include components/pages/page-ranked.html-->
+
+<!-- STRENGTH SMP (rebuilt: gauge, arsenal, recipes) -->
+<!--@include components/pages/page-cards.html-->
+
+<!--@include components/pages/page-weapons.html-->
+
+<!--@include components/pages/page-strength.html-->
+
+<!--@include components/pages/page-bizarre.html-->
+
+<!-- RECIPES -->
+<!--@include components/pages/page-recipes.html-->
+
+<!-- ANNOUNCEMENTS (with Events sub-tab) -->
+<!--@include components/pages/page-announcements.html-->
+<script src="/scripts/legacy/13-inline.js"></script>
+<script src="/scripts/legacy/14-inline.js"></script>
+<script src="/scripts/legacy/15-inline.js"></script>
+<!--@include components/pages/page-player.html-->
+<!--@include components/pages/page-leaderboard.html-->
+<!--@include components/pages/page-health.html-->
+</main>
+
+<footer class="foot"><div class="wrap">
+  <a href="#home" aria-label="Relique home"><img data-m="logo" loading="lazy" decoding="async" width="884" height="318" alt="" ></a>
+  <p>Relique server guide. Rules and recipes are subject to change, so check back if you're unsure about something.</p>
+  <a href="https://discord.gg/cy3VCNRqf" target="_blank" rel="noopener">Join the Discord</a>
+</div></footer>
+
+
+
+<div class="ip-overlay" id="pf-modal" role="dialog" aria-modal="true" aria-labelledby="pf-name" hidden>
+  <div class="pf-card glass">
+    <button type="button" class="ip-x" id="pf-x" aria-label="Close">&times;</button>
+    <div class="pf-top">
+      <div class="pf-av" id="pf-av"></div><i class="pf-stars"></i><i class="pf-shoot"></i><div class="pf-model" id="pf-model" aria-hidden="true"></div>
+      <div class="pf-id">
+        <span class="pf-tag" id="pf-tag"></span>
+        <h2 id="pf-name"></h2>
+        <span class="pf-seen" id="pf-seen"></span>
+        <div class="pf-stats" id="pf-stats"></div>
+      </div>
+    </div>
+    <div class="pf-views" id="pf-views">
+      <div class="pf-v" id="pf-v-card">
+        <div class="pf-tier" id="pf-tier"></div>
+        <div class="pf-ess" id="pf-ess"></div>
+        <div class="pf-actions">
+          <a class="btn primary pf-full" id="pf-full" href="#leaderboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>VIEW FULL STATS</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ip-overlay" id="ip-modal" role="dialog" aria-modal="true" aria-labelledby="ip-title" hidden>
+  <div class="ip-card glass">
+    
+    <button type="button" class="ip-x" id="ip-close" aria-label="Close">&times;</button>
+    <h2 id="ip-title">Server IP</h2>
+    <p class="ip-sub">Add this address in Minecraft under Multiplayer &rarr; Add Server.</p>
+    <button type="button" class="ip-addr" id="ip-addr" aria-label="Copy server IP"><small style="display:block;margin-bottom:4px;font-size:12px;color:var(--muted)">Server IP</small><code id="ip-text"></code></button>
+    <button type="button" class="ip-addr" id="ip-addr2" aria-label="Copy second server IP" style="margin-top:10px"><small style="display:block;margin-bottom:4px;font-size:12px;color:var(--muted)">Server IP</small><code id="ip-text2"></code></button>
+    <div class="cta" style="margin-top:18px"><button type="button" class="btn primary" id="ip-copy">Copy IP</button><a class="btn ghost" href="https://discord.gg/cy3VCNRqf" target="_blank" rel="noopener">Join the Discord</a></div>
+    <p class="ip-toast" id="ip-toast" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<div id="rc-tip" role="tooltip"></div>
+
+<script src="/scripts/legacy/16-inline.js"></script>
+<script src="/scripts/legacy/17-inline.js"></script>
+<script src="/scripts/legacy/18-inline.js"></script>
+<script src="/scripts/legacy/19-inline.js"></script>
+<script src="/scripts/legacy/20-inline.js"></script>
+<script src="/scripts/legacy/21-rq-premium-js.js"></script>
+
+<script src="/scripts/legacy/22-inline.js"></script>
+
+
+
+
+<script src="/scripts/legacy/23-inline.js"></script>
+<script src="/scripts/legacy/24-inline.js"></script>
+<script src="/scripts/legacy/25-inline.js"></script>
+
+<script src="/scripts/legacy/26-inline.js"></script>
+
+
+
+<script src="/scripts/data/videos.js"></script><script src="/scripts/video-carousel.js"></script>
+<script src="/scripts/legacy/27-rq-redesign-js.js"></script>
+<script src="/scripts/legacy/28-rq-shell-js.js"></script>
+
+
+
+<script src="/scripts/legacy/29-rq-noir-js.js"></script>
+<script src="/scripts/legacy/30-inline.js"></script>
+
+<script src="/scripts/legacy/31-lbp-js.js"></script>
+
+
+<script src="/scripts/legacy/32-rq-sit.js"></script>
+
+
+
+<!-- This work is based on "Gangnam Style" (https://sketchfab.com/3d-models/gangnam-style-baff12d8cb09455880c2a68fdc9e4a14) by Macckman (https://sketchfab.com/Macckman1) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) -->
+
+
+<script src="/scripts/legacy/33-pf-3d.js"></script>

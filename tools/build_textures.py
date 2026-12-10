@@ -2,12 +2,12 @@
 """
 Builds the website's item-icon atlas from a Minecraft resource pack.
 
-    python tools/build_textures.py                      # uses texture-pack/texture-pack.zip
+    python tools/build_textures.py                      # uses tools/texture-pack/texture-pack.zip
     python tools/build_textures.py path/to/pack.zip     # or any other pack (zip or unzipped folder)
 
 Output (committed, served by the site):
-    textures/atlas.png    one sprite sheet with an icon for every item/block in the pack
-    textures/index.json   item id -> tile position, plus display names from the pack's lang file
+    assets/textures/atlas.png one sprite sheet with an icon for every item/block in the pack
+    assets/textures/index.json item id -> tile position, plus display names from the pack's lang file
 
 Flat items use their layer textures; blocks are drawn as the same isometric cube Minecraft shows in
 the inventory (top + two sides). The recipes page looks icons up by item id (e.g. "golden_apple"),
@@ -18,8 +18,8 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'texture-pack', 'texture-pack.zip')
-OUT = os.path.join(ROOT, 'textures')
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'texture-pack', 'texture-pack.zip')
+OUT = os.path.join(ROOT, 'assets', 'textures')
 TILE = 32          # px per icon in the atlas
 SS = 8             # supersampling for the isometric cubes
 

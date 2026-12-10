@@ -3,11 +3,11 @@
 
   /* ---------- theme (dark / AMOLED), persisted ---------- */
   var themeBtn=document.getElementById('themetoggle');
-  var THEME_ORDER=['amoled','ice'], THEME_NAME={amoled:'Dark',ice:'Ice'};
-  var savedTheme='amoled'; // AMOLED dark is the default; a visitor's own choice is remembered
-  try{ savedTheme=localStorage.getItem('relique-theme')||'amoled' }catch(e){}
+  var THEME_ORDER=['amoled','ice'], THEME_NAME={amoled:'Dark',ice:'Blue'};
+  var savedTheme='ice'; // dark blue is the default; a visitor's own choice is remembered
+  try{ savedTheme=localStorage.getItem('relique-theme')||'ice' }catch(e){}
   if(savedTheme==='dark') savedTheme='ice';
-  if(THEME_ORDER.indexOf(savedTheme)<0) savedTheme='amoled';
+  if(THEME_ORDER.indexOf(savedTheme)<0) savedTheme='ice';
   function applyTheme(t){
     var h=document.documentElement;
     if(t==='ice'){ h.removeAttribute('data-theme'); h.removeAttribute('data-fx'); }
@@ -16,7 +16,7 @@
     }
     var next=THEME_ORDER[(THEME_ORDER.indexOf(t)+1)%THEME_ORDER.length];
     if(themeBtn){ themeBtn.title='Theme: '+THEME_NAME[t]+' (click for '+THEME_NAME[next]+')'; themeBtn.setAttribute('aria-label',themeBtn.title); }
-    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content','#050a18');
+    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',t==='ice'?'#071522':'#000000');
   }
   applyTheme(savedTheme);
   if(themeBtn) themeBtn.addEventListener('click',function(){

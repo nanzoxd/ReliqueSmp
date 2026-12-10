@@ -1,267 +1,209 @@
-/* Relique SMP – design layer. Loaded after legacy.css, so it wins at equal specificity.
-   Palette: #EAFFFF  #C2E8FF  #7298AF  #365C73  #042A41  #004671 */
-@font-face{font-family:'Block Blueprint';src:url('/fonts/BlockBlueprint.ttf') format('truetype');font-display:swap}
-@font-face{font-family:'Retro Gaming';src:url('/fonts/RetroGaming.ttf') format('truetype');font-display:swap}
+/* Relique SMP design system. Loaded after base.css.
+   1 tokens · 2 type · 3 background · 4 navigation · 5 surfaces · 6 controls · 7 media · 8 responsive */
 
+/* 1. Tokens */
+:root{
+  --bg-0:#071522; --bg-1:#0B1E30; --card:#0D2032; --elev:#122A40;
+  --bg-0-rgb:7,21,34; --bg-1-rgb:11,30,48; --card-rgb:13,32,50; --elev-rgb:18,42,64; --line-rgb:29,59,82; --line-hi-rgb:44,86,117;
+  --acc:#55BCEB; --acc-2:#8ACDEB; --text-1:#F0F6FC; --text-2:#9CB2C5; --line:#1D3B52; --line-hi:#2C5675;
+  --card-bg:linear-gradient(180deg,#173651,var(--elev));
+  --card-border:var(--line-hi); --card-border-hi:var(--acc);
+  --card-shadow:0 16px 36px -28px rgba(0,0,0,.8); --card-pad:clamp(18px,2.4vw,26px);
+  --r-lg:16px; --r-md:12px; --space:clamp(16px,2vw,24px);
+}
+/* Names used by base.css, all pointing at the tokens above */
 :root,html[data-theme]{
-  --c-mist:#EAFFFF; --c-ice:#C2E8FF; --c-steel:#7298AF; --c-slate:#365C73; --c-deep:#042A41; --c-ocean:#004671;
-  --bg:var(--c-deep); --panel:rgba(4,42,65,.62); --panel2:rgba(0,70,113,.34);
-  --border:rgba(194,232,255,.16); --edge:rgba(194,232,255,.20);
-  --ice-1:var(--c-mist); --ice-2:var(--c-ice); --ice-3:var(--c-steel); --ice-4:var(--c-slate);
-  --glow:var(--c-ice); --text:var(--c-ice); --muted:var(--c-steel);
-  --gold-1:var(--c-ice); --gold-2:var(--c-steel);
-  --glass:linear-gradient(180deg,rgba(0,70,113,.30),rgba(4,42,65,.62));
+  --c-mist:var(--text-1); --c-ice:var(--acc-2); --c-steel:var(--text-2); --c-slate:var(--line); --c-deep:var(--bg-0); --c-ocean:var(--bg-1);
+  --bg:var(--bg-0); --surface:var(--card); --surface-edge:var(--line); --panel:var(--card); --panel2:var(--elev);
+  --border:var(--line); --edge:var(--line); --edge-hi:var(--line-hi); --cd-edge:var(--line); --cd-edge-hi:var(--line-hi);
+  --ice-1:var(--text-1); --ice-2:var(--acc-2); --ice-3:var(--text-2); --ice-4:var(--line);
+  --cyan:var(--acc); --glow:var(--acc); --text:var(--text-1); --muted:var(--text-2); --gold-1:var(--acc-2); --gold-2:var(--acc);
+  --glass:var(--card-bg);
   --font-d:'Block Blueprint','Minecraft',system-ui,sans-serif;
   --font-b:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-px:'Retro Gaming','Minecraft',monospace;
-  --r-lg:18px; --r-md:12px; --space:clamp(20px,3vw,40px);
 }
-html{background:var(--c-deep)}
-body{font-family:var(--font-b);color:var(--c-ice);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;background:var(--c-deep)}
-
-/* Typography: Block Blueprint for headings, Onest for reading, Retro Gaming for small data */
-h1,h2,h3,.hx-h,.hx-title,.cd-title,.section-title,.phead h1{font-family:var(--font-d);font-weight:400;letter-spacing:.01em;line-height:1.15;color:var(--c-mist)}
-.hx-title{font-size:clamp(2.2rem,5.6vw,4.4rem)}
-.hx-h{font-size:clamp(1.5rem,2.6vw,2.2rem)}
-.hx-sub,.lede,.hx-lede{color:var(--c-steel);max-width:62ch}
-.hx-lede{color:var(--c-ice);font-size:clamp(1rem,1.5vw,1.15rem)}
-.hx-stats b,.rl-glance b,.hx-ladder span,.cd-go,.hx-k{font-family:var(--font-px)}
-.hx-accent{color:var(--c-ice)}
-
-/* Background: landscape photo behind everything, tinted with the palette for legibility */
-.rq-bgart{background:var(--c-deep) url('/assets/backgrounds/landscape.jpg') center/cover no-repeat fixed!important;opacity:1!important;filter:saturate(.85)}
-.rq-bgart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,42,65,.55),rgba(4,42,65,.82) 60%,rgba(4,42,65,.94))}
-html[data-theme="amoled"] .rq-bgart{opacity:1!important;filter:saturate(.7) brightness(.8)}
-.hx-hero-img{background:url('/assets/backgrounds/hero-night.jpg') center/cover no-repeat!important}
-.stars,.star-fall,.ice-snow{opacity:.45}
-
-/* Minecraft clouds: slow drift across the home hero */
-.hx-hero{isolation:isolate}
-.hx-hero::before{content:none!important}
-.hx-clouds{position:absolute;inset:0;z-index:-2;pointer-events:none;
-  background:url('/assets/backgrounds/clouds.jpg') 0 0/cover repeat-x;mix-blend-mode:screen;opacity:.32;
-  -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent);
-  animation:cloudDrift 240s linear infinite}
-@keyframes cloudDrift{to{background-position:-1600px 0}}
-
-/* Panels, nav, buttons */
-.glass,.hx-tile,.hx-note,.hx-elo,.hx-discord,.rsec,.phead,.toc,.rule-search,.cd{
-  background:var(--glass);border:1px solid var(--border);border-radius:var(--r-lg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.nav{background:rgba(4,42,65,.78);border-bottom:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.nav-links a{font-family:var(--font-b);font-weight:500;color:var(--c-steel);transition:color .2s}
-.nav-links a:hover,.nav-links a.active,.nav-links a[aria-current]{color:var(--c-mist)}
-.brand img{height:36px;width:auto;object-fit:contain}
-.hx-logo img{width:min(340px,70vw);height:auto}
-.btn{font-family:var(--font-b);font-weight:600;border-radius:12px;transition:transform .2s,background .2s,border-color .2s}
-.btn.primary{background:var(--c-ice);color:var(--c-deep);border:1px solid var(--c-mist);box-shadow:0 8px 24px -10px rgba(194,232,255,.55)}
-.btn.primary:hover{background:var(--c-mist);transform:translateY(-1px)}
-.btn.ghost{background:rgba(0,70,113,.35);color:var(--c-mist);border:1px solid var(--edge)}
-.btn.ghost:hover{border-color:var(--c-ice)}
-:focus-visible{outline:2px solid var(--c-mist);outline-offset:3px}
-
-/* Moving cards: one size, one rhythm, calm motion */
-.cd{padding:26px;min-height:300px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6);transition:border-color .3s,transform .3s}
-.cd-title{font-size:1.5rem}
-.cd-text{font-family:var(--font-b);font-size:.95rem;color:var(--c-ice);opacity:.85;line-height:1.55}
-.cd-art{background-size:cover;background-position:center;opacity:.45;filter:saturate(.7) hue-rotate(-8deg)}
-.cd::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,42,65,.2),rgba(4,42,65,.88))}
-.cd-ico{background:rgba(0,70,113,.5);border:1px solid var(--edge);border-radius:12px}
-.cd-go{font-size:.7rem;color:var(--c-mist)}
-.rqc-slide{transition:opacity .5s ease,transform .5s ease}
-.rqc-btn{border:1px solid var(--edge);background:rgba(0,70,113,.4);color:var(--c-mist);border-radius:50%}
-.rqc-btn:hover{background:var(--c-ocean)}
-
-/* Cutouts: item/recipe/charm icons are pixel art – keep them cropped to their frame, crisp and centred */
-.rl-ico,.art-logo,.rc-gui img,[class*="rc-"] img,[class*="recipe"] img,[class*="charm"] img,[class*="cut"] img{
-  object-fit:contain;object-position:center;image-rendering:pixelated;image-rendering:crisp-edges;max-width:100%}
-.rc-gui [class*="slot"],[class*="recipe"] [class*="slot"],[class*="cut"]{overflow:hidden;display:grid;place-items:center}
-
-/* Consistent page rhythm */
-.hx-sec,.hx-elo,.hx-discord{width:100%;box-sizing:border-box}
-.hx-sec{padding-block:clamp(28px,4vw,56px)}
-.hx-grid,.hx-notes{gap:var(--space)}
-.rsec{padding:clamp(20px,3vw,32px)}
-
-/* Mobile */
-@media (max-width:720px){
-  body{font-size:15px}
-  .hx-title{font-size:clamp(1.9rem,9vw,2.6rem)}
-  .cd{min-height:260px;padding:20px}
-  .hx-clouds{opacity:.26}
-}
-@media (prefers-reduced-motion:reduce){.hx-hero::before{animation:none}.rqc-slide,.cd,.btn{transition:none}}
-
-/* ---- Overrides for stubborn legacy rules ---- */
-h1,h2,h3,.hx-h,.hx-title,.cd-title,.section-title,.phead h1,.hx-hero h1{font-family:var(--font-d)!important;letter-spacing:.02em!important;font-weight:400!important}
-.hx-title{line-height:1.12!important;color:var(--c-mist)!important}
-.hx-title .hx-accent,.hx-accent{color:var(--c-ice)!important;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
-.hx-hero{background:linear-gradient(135deg,rgba(0,70,113,.55),rgba(4,42,65,.9))!important;border:1px solid var(--edge)!important;border-radius:24px!important;overflow:hidden}
-.hx-hero::after{background:linear-gradient(90deg,rgba(4,42,65,.88),rgba(4,42,65,.35) 55%,rgba(4,42,65,.05))!important}
-.hx-hero-img{inset:0!important;opacity:.7;filter:saturate(.8)}
-.nav{background:rgba(4,42,65,.8)!important;border:1px solid var(--border)!important}
-.btn.primary{background:var(--c-ice)!important;color:var(--c-deep)!important}
-.btn.ghost{background:rgba(0,70,113,.4)!important;color:var(--c-mist)!important;border:1px solid var(--edge)!important}
-.hx-stats span,.hx-k{color:var(--c-steel)!important}
-.cd,.hx-tile,.hx-note,.hx-elo,.hx-discord,.rsec,.phead{background:var(--glass)!important;border-color:var(--border)!important}
-
-/* Hero card uses the night-sky image; keep clouds subtle so the stars stay visible */
-.hx-hero-img{opacity:.9!important;filter:none!important}
-.hx-clouds{opacity:.18!important}
-.hx-hero::after{background:linear-gradient(90deg,rgba(4,42,65,.8),rgba(4,42,65,.3) 55%,rgba(4,42,65,0))!important}
-
-/* Hero card: just the Minecraft cloud image, static (no drift, parallax, particles or overlays) */
-.hx-hero{background:#2a5db0 url('/assets/backgrounds/clouds.jpg') center/cover no-repeat!important}
-.hx-hero-img,.hx-clouds,.hx-fx{display:none!important}
-.hx-hero::before,.hx-hero::after{content:none!important;display:none!important}
-html body .hx-hero,html[data-theme] body .hx-hero,html[data-theme="amoled"] body main .hx-hero{background:#2a5db0 url('/assets/backgrounds/clouds.jpg') center/cover no-repeat!important}
-
-/* Videos: horizontal carousel (scripts/video-carousel.js adds the arrows) */
-#hx-videos .vd-grid{display:flex!important;grid-template-columns:none!important;overflow-x:auto;gap:22px;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:4px 2px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#hx-videos .vd-grid::-webkit-scrollbar{display:none}
-#hx-videos .vd-tile{flex:0 0 min(86%,420px);scroll-snap-align:start}
-#hx-videos .vd-card,#hx-videos .vd-frame{border-radius:var(--r-lg);border-color:var(--border)}
-#hx-videos .vd-ctrl{display:flex;gap:10px}
-#hx-videos .rqc-btn:disabled{opacity:.35;cursor:default}
-.hx-sec{scroll-margin-top:110px}
-
-/* =====================================================================
-   CARD SYSTEM  – one set of tokens for every card on the site
-   radius 18 · padding 24 · 1px border · quiet shadow · lift only on links
-   ===================================================================== */
-:root{--card-bg:linear-gradient(180deg,rgba(0,70,113,.34),rgba(4,42,65,.72));--card-border:rgba(194,232,255,.16);--card-border-hi:rgba(194,232,255,.42);
-  --card-shadow:inset 0 1px 0 rgba(234,255,255,.06),0 18px 36px -24px rgba(0,0,0,.7);--card-pad:clamp(18px,2.4vw,26px)}
-
-/* Hero card: copy left, framed image right */
-html body .hx-hero,html[data-theme] body .hx-hero,html[data-theme="amoled"] body main .hx-hero{
-  background:linear-gradient(135deg,rgba(0,70,113,.72),rgba(4,42,65,.94)) , #042A41 url('/assets/backgrounds/clouds.jpg') center/cover no-repeat!important;background-blend-mode:normal,soft-light;
-  display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;
-  padding:clamp(24px,4.5vw,56px)!important;min-height:0!important;border:1px solid var(--card-border)!important;border-radius:24px!important;box-shadow:var(--card-shadow)}
-.hx-hero .hx-copy{max-width:none;padding:0;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.hx-hero .hx-logo{width:min(210px,52vw);margin:0}
-.hx-pill{display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--card-border-hi);border-radius:999px;background:rgba(194,232,255,.08);color:var(--c-mist);font:600 .78rem/1.2 var(--font-b)}
-.hx-hero .hx-title{margin:0;font-size:clamp(1.9rem,4vw,3.2rem)!important}
-.hx-hero .hx-lede{margin:0;max-width:46ch}
-.hx-hero .hx-cta{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 0}
-.hx-hero .hx-stats{display:flex;gap:clamp(20px,3vw,36px);margin:8px 0 0;padding-top:18px;border-top:1px solid var(--card-border);width:100%}
-.hx-shot{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--card-border-hi);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);aspect-ratio:4/3;background:var(--c-deep)}
-.hx-shot img{width:100%;height:100%;object-fit:cover;display:block}
-.hx-shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(234,255,255,.08);background:linear-gradient(180deg,transparent 60%,rgba(4,42,65,.55));pointer-events:none}
-@media (max-width:900px){
-  html body .hx-hero,html[data-theme] body .hx-hero,html[data-theme="amoled"] body main .hx-hero{grid-template-columns:1fr}
-  .hx-shot{order:-1;aspect-ratio:16/9}
+/* Dark theme: true black with navy-black glass cards (matches the original AMOLED look) */
+html[data-theme="amoled"]{
+  --bg-0:#000000; --bg-1:#02040A; --card:#05080F; --elev:#0B0F1A; --line:#161D2B; --line-hi:#243047; --text-2:#97A3B8;
+  --bg-0-rgb:0,0,0; --bg-1-rgb:2,4,10; --card-rgb:5,8,15; --elev-rgb:11,15,26; --line-rgb:22,29,43; --line-hi-rgb:36,48,71;
+  --card-bg:linear-gradient(160deg,rgba(11,15,26,.86),rgba(2,3,7,.95));
+  --card-border:rgba(160,185,225,.11); --card-border-hi:rgba(160,185,225,.3);
 }
 
-/* Shared surface for every card */
-html body :is(.hx-tile,.hx-note,.hx-elo,.hx-discord,.cd,.rsec,.phead,.toc,.rule-search,.vd-card){
-  background:var(--card-bg)!important;border:1px solid var(--card-border)!important;border-radius:18px!important;box-shadow:var(--card-shadow)!important;box-sizing:border-box}
-html body :is(.hx-tile,.hx-note,.hx-elo,.hx-discord,.cd){padding:var(--card-pad)!important;min-width:0;overflow:hidden}
-html body :is(.hx-tile,.hx-note,.hx-elo,.hx-discord,.cd) *{min-width:0}
-.hx-tile-art,.cd-art{opacity:.22!important}   /* artwork stays a quiet texture, never competes with text */
+/* 2. Type: pixel face for page and section titles and big numbers only */
+html:not(#rq) body{font-family:var(--font-b);line-height:1.65;color:var(--text-1)}
+html:not(#rq) :is(h1,h2){font-family:var(--font-d)!important;font-weight:400!important;letter-spacing:.02em!important;color:var(--text-1);line-height:1.2;text-wrap:balance}
+html:not(#rq) :is(h3,h4,.section-title,.cd-title){font-family:var(--font-b)!important;font-weight:600!important;letter-spacing:0!important;color:var(--text-1)}
+html:not(#rq) .cd-title{font-size:1.3rem}
+html:not(#rq) :is(p,li,.hx-sub,.lede){color:var(--text-2)}
+html:not(#rq) :is(p b,li b,p strong,li strong){color:var(--text-1);font-weight:600}
+html:not(#rq) .hx-k{font-family:var(--font-b)!important;font-size:.8rem;font-weight:500;letter-spacing:0!important;text-transform:none;color:var(--text-2)!important}
+html:not(#rq) :is(.hx-v,.hx-st-motd){font-family:var(--font-b)!important;color:var(--text-1)}
+html:not(#rq) .hx-v:not(.hx-v-long){font-size:1.2rem}
+html:not(#rq) .hx-stats b{color:var(--acc)}
+html:not(#rq) ::selection{background:rgba(85,188,235,.35)}
 
-/* Link cards: lift + brighter border only when they are clickable */
-a.cd,.hx-discord,.vd-card{transition:border-color .25s,transform .25s,box-shadow .25s}
-a.cd:hover,.hx-discord:hover,.vd-card:hover{border-color:var(--card-border-hi)!important;transform:translateY(-2px)}
-.is-active .cd{border-color:var(--card-border-hi)!important}
+/* 3. Background: one landscape, one blue tint, on every page */
+html:not(#rq),html:not(#rq) body{background:var(--bg-0)!important}
+html body{overflow-x:clip}
+html:not(#rq) .rq-bgart{position:fixed;inset:0;opacity:1!important;filter:none!important;
+  background:url('/assets/backgrounds/landscape.jpg') center/cover no-repeat!important}
+html:not(#rq) .rq-bgart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--bg-0-rgb),.88),rgba(var(--bg-0-rgb),.95) 60%,var(--bg-0))}
+html:not(#rq) .rq-bgart::before{content:none}
+html:not(#rq) :is(.stars,.star-fall,.ice-snow){opacity:.22}
+html:not(#rq) body .hx-hero{border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:var(--card-shadow)!important;image-rendering:pixelated;
+  background:linear-gradient(90deg,rgba(var(--bg-0-rgb),.93),rgba(var(--bg-0-rgb),.68) 52%,rgba(var(--bg-0-rgb),.2)),var(--bg-1) url('/assets/backgrounds/city-night.gif') center/cover no-repeat!important}
 
-/* Server information: 12-column grid, equal-height rows */
-.hx-grid{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}
-.hx-grid>.hx-tile{grid-column:span 4;display:flex;flex-direction:column;gap:8px;justify-content:flex-start;margin:0}
-.hx-grid>.hx-status{grid-column:span 7}
-.hx-grid>.hx-type{grid-column:span 5}
-.hx-tile .hx-tico{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--card-border);border-radius:10px;background:rgba(194,232,255,.06);color:var(--c-ice);flex:none}
-.hx-tile .hx-tico svg{width:18px;height:18px}
-.hx-k{font-size:.7rem;letter-spacing:.03em;color:var(--c-steel)!important}
-.hx-v{font-family:var(--font-b)!important;font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--c-mist)}
-.hx-v-long{font-size:.98rem;font-weight:500;color:var(--c-ice)}
-.hx-notes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
-.hx-note{display:flex;gap:14px;align-items:flex-start;font-size:.95rem;line-height:1.6;color:var(--c-ice)}
+/* 4. Navigation */
+html:not(#rq) .nav{background:rgba(var(--bg-1-rgb),.94)!important;border:1px solid var(--line)!important;box-shadow:var(--card-shadow)!important;backdrop-filter:blur(14px)}
+html:not(#rq) .nav-links a{font-family:var(--font-b);font-size:.86rem;font-weight:500;color:var(--text-2);white-space:nowrap;border-radius:10px;transition:color .2s,background-color .2s}
+html:not(#rq) .nav-links a:hover{color:var(--text-1);background:var(--elev)}
+html:not(#rq) .nav-links a:is(.active,[aria-current]){color:var(--text-1);background:var(--elev);box-shadow:inset 0 -2px 0 var(--acc)}
+html:not(#rq).rq-home .rq-rail{background:var(--bg-1)!important;border-right:1px solid var(--line)!important;box-shadow:none!important}
+html:not(#rq) .rq-rnav{gap:clamp(10px,3vh,28px);padding-inline:6px}
+html:not(#rq) .rq-rnav a{font-family:var(--font-b)!important;font-size:.8rem;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.3;text-align:center;color:var(--text-2);border-radius:10px;padding-block:10px;transition:color .2s,background-color .2s}
+html:not(#rq) .rq-rnav a:hover{color:var(--text-1);background:var(--elev)}
+html:not(#rq) .rq-rnav a:is(.on,.active,[aria-current]){color:var(--acc);background:var(--elev)}
+html:not(#rq) .rq-rnav a::before{background:var(--acc);box-shadow:none}
+html:not(#rq) .rq-sep{background:var(--line)}
+html:not(#rq) .rq-tile{color:var(--text-1);background:var(--elev);border:1px solid var(--line);box-shadow:none}
+html:not(#rq) .rq-tile:is(:hover,:focus-visible){background:var(--acc);color:var(--bg-0)}
 
-/* Elo + Discord */
-.hx-elo h2{margin:0 0 10px}
-.hx-elo p{max-width:70ch;color:var(--c-ice)}
-.hx-ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
-.hx-ladder li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--card-border);border-radius:12px;background:rgba(4,42,65,.5)}
-.hx-discord{display:flex!important;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.hx-discord p{margin:6px 0 0;max-width:56ch;color:var(--c-ice)}
+/* 5. Surfaces: one card treatment */
+html:not(#rq) :is(.glass,.cd,.hx-tile,.hx-note,.hx-elo,.hx-discord,.rsec,.phead,.toc,.rule-search,.jn,.jn-card,.tm-card,.card,.panel){
+  background:var(--card-bg)!important;border:1px solid var(--card-border)!important;border-radius:var(--r-lg);box-shadow:var(--card-shadow)!important}
+html:not(#rq) :is(.cd,.hx-tile,.jn-card,.tm-card,.vd-card){transition:transform .2s,border-color .2s}
+@media (hover:hover){html:not(#rq) :is(.cd,.hx-tile,.jn-card,.tm-card,.vd-card):hover{border-color:var(--card-border-hi)!important;transform:translateY(-2px)}}
+html:not(#rq) :is(.hx-tile,.hx-note){padding:var(--card-pad)}
+html:not(#rq) :is(.ip-card,.pf-card){background:var(--card-bg)!important;border:1px solid var(--line-hi)!important;border-radius:20px}
+html:not(#rq) .ip-overlay{background:rgba(4,14,24,.82)}
+html:not(#rq) #rc-tip{background:var(--elev);border:1px solid var(--line-hi)}
 
-/* Carousel cards: identical height, text clamped, button pinned to the bottom */
-.cd{min-height:260px!important;height:100%;justify-content:space-between;gap:16px}
-.cd-body{display:flex;flex-direction:column;gap:8px}
-.cd-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cd-go{align-self:flex-start;padding:8px 14px;border:1px solid var(--card-border);border-radius:999px;background:rgba(0,70,113,.4)}
-.rqc-slide{opacity:.7}
-.rqc-slide.is-active{opacity:1}
+/* 6. Controls */
+html:not(#rq) .btn{font-family:var(--font-b);font-weight:600;border-radius:var(--r-md)}
+html:not(#rq) .btn.primary{background:var(--acc)!important;color:var(--bg-0)!important;border:1px solid var(--acc)!important;box-shadow:none!important}
+html:not(#rq) .btn.primary:hover{background:var(--acc-2)!important}
+html:not(#rq) :is(.btn.ghost,.cd-go,.rqc-btn,.hx-ip){background:var(--elev)!important;color:var(--text-1)!important;border:1px solid var(--line)!important}
+html:not(#rq) :is(.btn.ghost,.rqc-btn,.hx-ip):hover{border-color:var(--acc)!important}
+html:not(#rq) .cd-go{font-family:var(--font-b);font-size:.8rem;font-weight:600}
+html:not(#rq) :is(code,kbd){background:var(--bg-0);border:1px solid var(--line);color:var(--acc-2);border-radius:6px;overflow-wrap:anywhere}
+html:not(#rq) :is(input,select,textarea){color:var(--text-1)}
+html:not(#rq) :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
-/* Tablet / mobile */
-@media (max-width:1000px){
-  .hx-grid>.hx-status,.hx-grid>.hx-type{grid-column:span 12}
-}
-@media (max-width:640px){
-  .hx-grid{gap:12px}
-  .hx-grid>.hx-tile{grid-column:span 12}
-  .hx-notes{grid-template-columns:1fr}
-  .hx-discord .btn{width:100%;justify-content:center}
-  .cd{min-height:230px!important}
-}
-.hx-st-top{flex-wrap:wrap;margin-bottom:12px}
-.hx-st-txt{flex:1 1 160px;display:flex;flex-direction:column;gap:2px}
-.hx-st-motd{font-family:var(--font-b)!important;font-size:1rem;font-weight:600;color:var(--c-mist)}
-.hx-pcr{flex:none;margin-left:auto}
-.hx-ips{display:flex;flex-wrap:wrap;gap:10px}
-.hx-ip{border:1px solid var(--card-border);border-radius:12px;background:rgba(4,42,65,.55)}
+/* 7. Media: cover for photos, contain for logos and pixel items */
+html:not(#rq) img{max-width:100%}
+html:not(#rq) .hx-shot img{width:100%;height:100%;object-fit:cover;object-position:center}
+html:not(#rq) :is(.brand,.rq-rbrand,.hx-logo) img{height:auto;object-fit:contain}
+html:not(#rq) .brand img{height:36px;width:auto}
+html:not(#rq) img.img-fallback{object-fit:contain!important;background:var(--elev);border-radius:var(--r-md)}
+.logo-text{font-family:var(--font-d);color:var(--text-1);text-decoration:none}
 
-/* ---- Leaderboard: Joined players ---- */
-html body .jn{padding:var(--card-pad);border-radius:18px;background:var(--card-bg);border:1px solid var(--card-border);box-shadow:var(--card-shadow)}
-.jn-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
-html body .jn-card{aspect-ratio:auto;min-height:150px;justify-content:center;gap:8px;padding:16px 10px 14px;border-radius:14px;background:rgba(4,42,65,.55)!important;border:1px solid var(--card-border);transition:border-color .2s,transform .2s}
-html body .jn-card:hover{border-color:var(--card-border-hi);transform:translateY(-2px)}
-.jn-card .av{width:52px;height:52px;border-radius:12px;image-rendering:pixelated}
-.jn-n{font-family:var(--font-b);font-size:.92rem;font-weight:600;color:var(--c-mist)}
-.jn-stats{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;justify-content:center;font-family:var(--font-b);font-size:.7rem;color:var(--c-steel)}
-.jn-elo{padding:2px 8px;border-radius:999px;background:rgba(194,232,255,.12);color:var(--c-mist);font-size:.74rem}
-.jn-pg{border:1px solid var(--card-border);background:rgba(0,70,113,.4);color:var(--c-mist)}
-
-/* ---- Leaderboard: Teams (symmetric: equal columns, equal cards, equal member chips) ---- */
-.tm-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
-html body .tm-card{display:flex;flex-direction:column;gap:12px;padding:var(--card-pad);margin:0;background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;box-shadow:var(--card-shadow)}
-.tm-head{margin:0}
-.tm-name{font-family:var(--font-d);font-size:1.05rem;color:var(--c-mist)}
-.tm-ct{font-family:var(--font-px);font-size:.7rem;color:var(--c-steel)}
-.tm-stat{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.82rem;margin:0}
-.tm-score{margin-left:auto;color:var(--c-ice)}
-.tm-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
-.tm-chip{display:flex;align-items:center;gap:8px;min-width:0;min-height:40px;padding:6px 10px;border-radius:12px}
-.tm-chip-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.86rem}
-.tm-measures{margin:0}
-@media (min-width:900px){.tm-card:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 8px);justify-self:center}}
-@media (max-width:899px){.tm-grid{grid-template-columns:1fr}}
-@media (max-width:420px){.tm-members{grid-template-columns:1fr}}
-
-/* ---- Hero card background: graded pixel-art city (animated GIF) with a palette tint for legibility ---- */
-html body .hx-hero,html[data-theme] body .hx-hero,html[data-theme="amoled"] body main .hx-hero{
-  background:linear-gradient(90deg,rgba(4,42,65,.74),rgba(4,42,65,.32) 60%,rgba(4,42,65,.08)),#042A41 url('/assets/backgrounds/city-night.gif') center/cover no-repeat!important;
-  image-rendering:pixelated}
-@media (max-width:900px){
-  html body .hx-hero,html[data-theme] body .hx-hero,html[data-theme="amoled"] body main .hx-hero{
-    background:linear-gradient(180deg,rgba(4,42,65,.2),rgba(4,42,65,.78) 55%),#042A41 url('/assets/backgrounds/city-night.gif') center/cover no-repeat!important}
+/* 8. Responsive */
+@media (max-width:600px){
+  html:not(#rq) body .hx-hero{border-radius:var(--r-lg)!important;
+    background:linear-gradient(180deg,rgba(var(--bg-0-rgb),.62),rgba(var(--bg-0-rgb),.93) 70%),var(--bg-1) url('/assets/backgrounds/city-night.gif') center/cover no-repeat!important}
 }
 @media (prefers-reduced-motion:reduce){
-  html body .hx-hero,html[data-theme] body .hx-hero,html[data-theme="amoled"] body main .hx-hero{
-    background-image:linear-gradient(90deg,rgba(4,42,65,.74),rgba(4,42,65,.32) 60%,rgba(4,42,65,.08)),url('/assets/backgrounds/city-night-still.png')!important}
+  html:not(#rq) body .hx-hero{background-image:linear-gradient(90deg,rgba(var(--bg-0-rgb),.93),rgba(var(--bg-0-rgb),.35)),url('/assets/backgrounds/city-night-still.png')!important}
+  html:not(#rq) *{transition:none!important}
 }
 
-/* Sidebar rail: match the site palette (deep navy > ocean > slate) instead of the old bright blue */
-@media (min-width:600px){
-  html.rq-home .rq-rail,
-  html.rq-home[data-theme="amoled"] .rq-rail{
-    background:linear-gradient(180deg,var(--c-deep) 0%,#05395a 55%,var(--c-ocean) 100%)!important;
-    border-right:1px solid var(--edge)!important;
-    box-shadow:8px 0 40px -22px rgba(0,70,113,.55)!important}
+/* 9. Home rhythm, card art, video thumbnails */
+html:not(#rq) .hx{row-gap:clamp(8px,1.4vw,16px)}
+html:not(#rq) .hx-sec{padding-block:clamp(14px,2vw,24px);min-height:0}
+html:not(#rq) .cd .cd-art{opacity:.38!important;filter:saturate(.6)}
+html:not(#rq) .cd-text{color:var(--text-2)}
+html:not(#rq) .rqc-slide:not(.is-active){opacity:.82}
+html:not(#rq) .vd-card{background-size:cover!important;background-position:center!important;border:1px solid var(--line);background-color:var(--card)}
+
+/* 10. Tabs and small labels in the reading font; embeds, dialog, compact nav */
+html:not(#rq) body :is(.lb-tab,.tm-sort-b,.lbp .lbp-cta,.rail [role="tab"],.rail [role="tab"] *){font-family:var(--font-b)!important;font-weight:600;letter-spacing:0!important}
+html:not(#rq) body .lb-tab{font-size:.82rem}
+html:not(#rq) iframe{background:var(--card);color-scheme:dark}
+html:not(#rq) .ip-card{padding-top:44px}
+html:not(#rq).rq-home .nav-tools{margin-left:auto}
+
+/* 11. Breathing room */
+html:not(#rq) :is(.hx-grid,.hx-notes){gap:20px}
+html:not(#rq) .hx-notes{margin-top:20px}
+html:not(#rq) .hx-sec{padding-block:clamp(22px,3vw,36px)}
+
+/* 13. Rank rune badges */
+html:not(#rq) .hx-ladder li{justify-content:flex-start}
+html:not(#rq) .hx-ladder li span{margin-left:auto}
+.rank-ic{width:28px;height:28px;flex:none;object-fit:contain}
+.tic{object-fit:contain;vertical-align:middle}
+html:not(#rq) .hx-ladder{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){html:not(#rq) .hx-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){html:not(#rq) .hx-ladder{grid-template-columns:1fr}}
+
+/* 14. Runes are 12x12 sprites: keep their edges hard */
+.rank-ic,img.tic{image-rendering:pixelated;background:none;border:0;border-radius:0}
+.rank-ic{width:24px;height:24px}
+/* Ranks not reached yet stay in colour, just dimmed */
+html:not(#rq) .pp-lad li:not(.done):not(.now) .tic{filter:saturate(.55) brightness(.85);opacity:.7}
+
+/* 15. Dark theme: same art as the blue theme, only darker overlays */
+html:not(#rq)[data-theme="amoled"] .rq-bgart::after{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.86) 55%,#000)}
+html:not(#rq)[data-theme="amoled"] body .hx-hero{border-color:var(--card-border)!important;
+  background:linear-gradient(90deg,rgba(0,0,0,.94) 30%,rgba(0,0,0,.45) 62%,rgba(0,0,0,.12)),#000 url('/assets/backgrounds/city-night.gif') center/cover no-repeat!important}
+html:not(#rq)[data-theme="amoled"].rq-home .rq-rail{background:linear-gradient(180deg,#000,#050a14)!important}
+html:not(#rq)[data-theme="amoled"] .nav{background:rgba(0,0,0,.9)!important;border-color:var(--card-border)!important}
+html:not(#rq)[data-theme="amoled"] .btn.primary{background:#DCEBFF!important;border-color:#DCEBFF!important;color:#050A14!important}
+@media (max-width:600px){html:not(#rq)[data-theme="amoled"] body .hx-hero{background:linear-gradient(180deg,rgba(0,0,0,.5),#000 75%),#000 url('/assets/backgrounds/city-night.gif') center/cover no-repeat!important}}
+
+/* Theme button shows the current theme, as before: moon = dark, sun = blue */
+html[data-theme="amoled"] #themetoggle .i-moon,html:not([data-theme="amoled"]) #themetoggle .i-sun{display:block}
+html[data-theme="amoled"] #themetoggle .i-sun,html:not([data-theme="amoled"]) #themetoggle .i-moon{display:none}
+
+/* 16. Mist grade (Dec 2026): misty landscape, blue accents, blue-grey cards, both themes */
+:root{
+  --bg-0:#152030; --bg-1:#1C293B; --card:#223044; --elev:#2D3D54;
+  --bg-0-rgb:21,32,48; --bg-1-rgb:28,41,59; --card-rgb:34,48,68; --elev-rgb:45,61,84; --line-rgb:74,92,116; --line-hi-rgb:99,121,154;
+  --acc:#55BCEB; --acc-2:#8ACDEB; --text-1:#F0F6FC; --text-2:#B4C3D3; --line:#4A5C74; --line-hi:#63799A;
+  --card-bg:linear-gradient(170deg,rgba(48,64,88,.82),rgba(24,34,50,.92));
+  --card-border:rgba(170,200,230,.2); --card-border-hi:rgba(85,188,235,.6);
+  --card-shadow:0 18px 40px -26px rgba(8,14,24,.75),inset 0 1px 0 rgba(255,255,255,.06);
 }
-.rq-rbrand img{filter:drop-shadow(0 0 10px rgba(194,232,255,.30))}
-.rq-rnav a{color:var(--c-mist)}
-.rq-rnav a::before{background:var(--c-ice);box-shadow:0 0 12px rgba(194,232,255,.7)}
-.rq-sep{background:linear-gradient(90deg,transparent,rgba(194,232,255,.4),transparent)}
-.rq-tile{color:var(--c-deep);background:var(--c-ice)}
-.rq-tile:hover,.rq-tile:focus-visible{background:var(--c-mist);box-shadow:0 8px 20px -8px rgba(194,232,255,.7)}
-.rq-tile[data-tip]::after{background:rgba(4,42,65,.96);border-color:var(--edge);color:var(--c-mist)}
+html[data-theme="amoled"]{
+  --bg-0:#070B12; --bg-1:#0B111A; --card:#0F1621; --elev:#17202D; --line:#222D3D; --line-hi:#33435A; --text-2:#9CAEC2;
+  --bg-0-rgb:7,11,18; --bg-1-rgb:11,17,26; --card-rgb:15,22,33; --elev-rgb:23,32,45; --line-rgb:34,45,61; --line-hi-rgb:51,67,90;
+  --acc:#55BCEB; --acc-2:#8ACDEB;
+  --card-bg:linear-gradient(165deg,rgba(22,30,44,.8),rgba(6,9,15,.92));
+  --card-border:rgba(160,185,225,.12); --card-border-hi:rgba(85,188,235,.4);
+}
+html:not(#rq) .rq-bgart{background:url('/assets/backgrounds/mist-arches.jpg') center 38%/cover no-repeat!important;filter:hue-rotate(-42deg) saturate(1.25) brightness(.72)!important}
+html:not(#rq) .rq-bgart::after{background:linear-gradient(180deg,rgba(var(--bg-0-rgb),.62),rgba(var(--bg-0-rgb),.84) 45%,rgba(var(--bg-0-rgb),.96))}
+html:not(#rq)[data-theme="amoled"] .rq-bgart{filter:hue-rotate(-42deg) saturate(1.2) brightness(.5)!important}
+html:not(#rq)[data-theme="amoled"] .rq-bgart::after{background:linear-gradient(180deg,rgba(7,11,18,.45),rgba(7,11,18,.85) 50%,#070B12)}
+html:not(#rq)[data-theme="amoled"] .nav{background:rgba(7,11,18,.88)!important}
+html:not(#rq)[data-theme="amoled"].rq-home .rq-rail{background:linear-gradient(180deg,#070B12,#0d1522)!important}
+html:not(#rq)[data-theme="amoled"] .btn.primary{background:#DCEBFF!important;border-color:#DCEBFF!important;color:#050A14!important}
+html:not(#rq) :is(.glass,.cd,.hx-tile,.rsec,.card,.panel){backdrop-filter:blur(10px) saturate(1.1)}
+html:not(#rq) ::selection{background:rgba(85,188,235,.35)}
+html:not(#rq) iframe{color-scheme:dark}
+
+/* 17. Pixel icons with an "RTX" finish: hard pixels, soft bloom, shine on hover */
+.px-ic{image-rendering:pixelated;object-fit:contain;width:30px;height:30px;flex:none;
+  filter:drop-shadow(0 0 6px rgba(var(--px-glow,85,188,235),.45)) drop-shadow(0 3px 4px rgba(0,0,0,.45));transition:transform .25s,filter .25s}
+html:not(#rq) .cd-ico:has(.px-ic){background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.14),rgba(var(--elev-rgb),.6) 70%)!important;border:1px solid var(--card-border)!important;
+  display:grid;place-items:center;position:relative;overflow:hidden}
+html:not(#rq) .cd-ico:has(.px-ic)::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-70%);transition:transform .6s}
+@media (hover:hover){
+  html:not(#rq) .cd:hover .px-ic,html:not(#rq) .rsec:hover .px-ic{transform:translateY(-2px) scale(1.08);filter:drop-shadow(0 0 10px rgba(var(--px-glow,85,188,235),.75)) drop-shadow(0 4px 5px rgba(0,0,0,.5))}
+  html:not(#rq) .cd:hover .cd-ico:has(.px-ic)::after{transform:translateX(70%)}
+}
+html:not(#rq) .rl-ico.px-ic{width:28px;height:28px;margin-right:10px;vertical-align:-6px}
+@keyframes pxFloat{50%{transform:translateY(-3px)}}
+html:not(#rq) .rqc-slide.is-active .px-ic{animation:pxFloat 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.px-ic{animation:none!important}}
+
+/* 18. Light (blue) theme: background from index preview, darker cards. Dark theme unchanged. */
+html:not([data-theme="amoled"]){
+  --bg-0:#1E2633; --bg-1:#263142; --card:#2B3749; --elev:#364559;
+  --bg-0-rgb:30,38,51; --bg-1-rgb:38,49,66; --card-rgb:43,55,73; --elev-rgb:54,69,89;
+  --card-bg:linear-gradient(170deg,rgba(27,37,53,.92),rgba(16,23,35,.95));
+}
+html:not(#rq):not([data-theme="amoled"]) .rq-bgart{background:url('/assets/backgrounds/mist-arches.jpg') center 38%/cover no-repeat!important;filter:grayscale(1) sepia(1) hue-rotate(175deg) saturate(1.4) brightness(.95)!important}
+html:not(#rq):not([data-theme="amoled"]) .rq-bgart::after{background:linear-gradient(180deg,rgba(var(--bg-0-rgb),.35),rgba(var(--bg-0-rgb),.72) 45%,rgba(var(--bg-0-rgb),.93))}

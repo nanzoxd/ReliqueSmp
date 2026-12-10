@@ -92,7 +92,7 @@ window.RELIQUE_VIDEOS = {
     b.type = 'button';
     b.className = 'vd-card';
     b.setAttribute('aria-label', 'Play video ' + (i + 1) + (v.title ? ': ' + v.title : ''));
-    b.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg)';
+    b.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg), url(/assets/backgrounds/city-night-still.png)'; /* second layer shows if the thumbnail fails */
 
     var play = document.createElement('span');
     play.className = 'vd-play';

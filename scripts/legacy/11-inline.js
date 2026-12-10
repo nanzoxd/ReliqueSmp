@@ -60,6 +60,6 @@ for(var i=0;i<9;i++){var k=r.p[i],it=N[k];g.appendChild(it?slot(it[0],it[1]):slo
 var ar=new Image();ar.src=ARROW;ar.alt="makes";ar.className="rc-arrow";var o=slot(r.o[0],r.o[1]);cr.append(g,ar,o);c.appendChild(cr);
 var u=document.createElement("ul");u.className="ing";r.p.split("").forEach(function(k){if(k!=" "&&N[k])seen[k]=(seen[k]||0)+1});for(var k in seen)L+="<li><b>"+seen[k]+"x</b>"+N[k][0]+"</li>";u.innerHTML=L;c.appendChild(u);var p=document.createElement("p");p.textContent=r.d;c.appendChild(p);box.appendChild(c)})}
 recs();
-fetch("/textures/index.json").then(function(r){return r.ok?r.json():null}).then(function(j){if(j){AT=j;recs()}}).catch(function(){});
+fetch("/assets/textures/index.json").then(function(r){return r.ok?r.json():null}).then(function(j){if(j){AT=j;recs()}}).catch(function(){});
 pick(0);
 })();

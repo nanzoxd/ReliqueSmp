@@ -31,4 +31,19 @@
   grid.setAttribute('tabindex', '0');
   grid.setAttribute('aria-label', 'Relique SMP videos');
   sync();
+
+  /* Auto-slide every 4 s; pauses while the user touches, hovers or focuses the row, loops back at the end. */
+  var busy = 0, idleAt = 0;
+  function hold() { idleAt = Date.now() + 6000; }
+  ['pointerdown', 'touchstart', 'wheel', 'focusin', 'mouseenter'].forEach(function (ev) { grid.addEventListener(ev, hold, { passive: true }); });
+  prev.addEventListener('click', hold); next.addEventListener('click', hold);
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    setInterval(function () {
+      if (Date.now() < idleAt || document.hidden || grid.querySelector('iframe')) return;
+      var tile = grid.querySelector('.vd-tile');
+      var step = tile ? tile.getBoundingClientRect().width + 22 : grid.clientWidth * 0.8;
+      if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4) grid.scrollTo({ left: 0, behavior: 'smooth' });
+      else grid.scrollBy({ left: step, behavior: 'smooth' });
+    }, 4000);
+  }
 })();

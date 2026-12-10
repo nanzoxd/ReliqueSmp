@@ -3,7 +3,7 @@
   var CLASSES=['Sword','Axe','Trident','Shield','Bow','Crossbow','Mace','Spear','Armor'];
   // classification by Elo (adjust the thresholds any time)
   var LADDER=[['Rookie',700],['Combat Novice',950],['Combat Cadet',1200],['Combat Specialist',1450],['Combat Ace',1700],['Combat Master',1950],['Combat Grandmaster',1950]];
-  var COLORS=['#9aa7bd','#6ee7a8','#7ecbff','#c4a4ff','#E798FF','#ff9a5c','#ff5c7a'];
+  var COLORS=['#b9c1c9','#ffb84d','#93dc5c','#4fe0cc','#8fcaf2','#c99cff','#ff5c7a'];
   // ---------- server link: URL of the Relique Online API plugin (see plugin config.yml port) ----------
   var API_URL='/relique'; // same-site path; vercel.json forwards it to the plugin
   var API_KEY='';window.RQ_API_URL=API_URL;window.RQ_API_KEY=API_KEY; // the Server Health page reads these // only if you set api-key in the plugin config
@@ -297,7 +297,7 @@
       sitReady(function(k){if(!k)return fallback();RQ_Sit.skin(p.n,function(sk){if(!RQ_Sit.render(sk,RQ_Sit.blockFor(p.vp),360,420,cv))fallback()})});
       m.append(cv);
       var pl=el('div','hof-pl'),v=el('span','hof-v');
-      pl.append(podRk(p.vp),el('b','hof-n',p.n),el('span','rkn k'+p.rk,RN(p)),el('span','hof-l',C.sub),v);
+      pl.append(podRk(p.vp),el('b','hof-n',p.n),rkSm(p),el('span','hof-l',C.sub),v);
       countUp(v,C.val(p));
       b.append(m,pl);
       b.addEventListener('click',function(){openCard(p,b)});['pointerenter','pointerdown','focus'].forEach(function(ev){b.addEventListener(ev,function(){window.RQ_prefetchSkin&&RQ_prefetchSkin(p.n,ev==='pointerenter')})});
@@ -498,21 +498,22 @@
     rkQ.addEventListener('input',function(){RK.q=rkQ.value.trim().toLowerCase().replace(/^#/,'');rkRender()});
   }
   // ---------- vanilla item icons (textures/atlas.png, built from the texture pack) ----------
-  var TIERIMG=["/assets/img/embedded-3ccc303a.png", "/assets/img/embedded-fec2c8d0.png", "/assets/img/embedded-aa508df8.png", "/assets/img/embedded-5cc5a10f.png", "/assets/img/embedded-ae461f28.png", "/assets/img/embedded-64a6417c.png", "/assets/img/embedded-889c3e6b.png"],TIERCOL=['#d9774f','#b5bcc6','#f2b92a','#4fe3d2','#4cf03a','#a24dff','#ffd23a'];
+  var TIERIMG=["/assets/img/embedded-3ccc303a.png", "/assets/img/embedded-fec2c8d0.png", "/assets/img/embedded-aa508df8.png", "/assets/img/embedded-5cc5a10f.png", "/assets/img/embedded-ae461f28.png", "/assets/img/embedded-64a6417c.png", "/assets/img/embedded-889c3e6b.png"],TIERCOL=['#b9c1c9','#ffb84d','#93dc5c','#4fe0cc','#8fcaf2','#c99cff','#ffd23a'];
   function rkSm(p){var q=document.createElement('small');q.className='rkn k'+p.rk;q.append(tIc(p.rk,.7),document.createTextNode(RN(p)));return q}
-  function tIc(i,k){var m=document.createElement('img');m.className='tic';m.alt='';m.src=TIERIMG[i];m.style.width=(21*(k||1))+'px';m.style.height=(25*(k||1))+'px';return m}
+  var RUNES=['/assets/ranks/rookie.png','/assets/ranks/novice.png','/assets/ranks/cadet.png','/assets/ranks/specialist.png','/assets/ranks/ace.png','/assets/ranks/master.png','/assets/ranks/grandmaster.png'];
+  function tIc(i,k){var m=document.createElement('img'),r=RUNES[i];m.className='tic';m.alt='';m.src=r||TIERIMG[i];m.style.width=((r?24:21)*(k||1))+'px';m.style.height=((r?24:25)*(k||1))+'px';return m}
   var AT=null,TIER_ICON=['wooden_sword','stone_sword','iron_sword','diamond_sword','netherite_sword','mace','dragon_head'];
   function mcPaint(s){
     if(!AT||!s.dataset.id)return;
     var pos=AT.icons[s.dataset.id];if(!pos)return;
     var z=+s.dataset.z||32;
-    s.style.backgroundImage='url(/textures/atlas.png)';
+    s.style.backgroundImage='url(/assets/textures/atlas.png)';
     s.style.backgroundSize=(AT.cols*z)+'px '+(AT.rows*z)+'px';
     s.style.backgroundPosition='-'+(pos[0]*z)+'px -'+(pos[1]*z)+'px';
     s.classList.add('on');
   }
   function mci(id,z){var s=el('span','mci');z=z||32;s.dataset.id=id;s.dataset.z=z;s.style.width=s.style.height=z+'px';s.setAttribute('aria-hidden','true');mcPaint(s);return s}
-  fetch('/textures/index.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(j){AT=j;Array.prototype.forEach.call(document.querySelectorAll('.mci'),mcPaint)}}).catch(function(){});
+  fetch('/assets/textures/index.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(j){AT=j;Array.prototype.forEach.call(document.querySelectorAll('.mci'),mcPaint)}}).catch(function(){});
 
   // ---------- helpers for the profile views (everything shown comes from the plugin's /api/stats) ----------
   var PF_RED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -553,7 +554,7 @@
   function openCard(p,from){
     last=from;window.RQ_prefetchSkin&&RQ_prefetchSkin(p.n);
     document.getElementById('pf-av').replaceChildren(av(p.n));
-    var tag=document.getElementById('pf-tag');tag.className='pf-tag k'+p.rk;tag.textContent='\u2726 '+RN(p);
+    var tag=document.getElementById('pf-tag');tag.className='pf-tag k'+p.rk;tag.textContent='';tag.append(tIc(p.rk,.7),document.createTextNode(' '+RN(p)));
     document.getElementById('pf-name').textContent=p.n;
     var seen=document.getElementById('pf-seen');seen.replaceChildren();
     seen.append(el('i',p.on?'on':''),document.createTextNode(p.on?'Online now':'Offline'),el('span',null,'\u00b7 #'+p.pos+' on the leaderboard'));

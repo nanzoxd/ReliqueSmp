@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/assets/icons/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="/scripts/img-fallback.js"></script>
 <script src="/scripts/legacy/01-inline.js"></script>
 <title>Relique SMP</title>
-<meta name="theme-color" content="#050a18"><meta property="og:type" content="website"><meta property="og:site_name" content="Relique SMP"><meta property="og:title" content="ReliqueSmp | Semi Private"><meta name="twitter:title" content="ReliqueSmp | Semi Private"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Relique SMP"><meta property="og:description" content="Concept × Stats × Events × Weapons&#10;&#10;IP — play.reliquesmp.fun"><meta name="twitter:description" content="Concept × Stats × Events × Weapons&#10;&#10;IP — play.reliquesmp.fun"><meta property="og:url" content="https://relique-smp.vercel.app/"><meta property="og:image" content="https://relique-smp.vercel.app//assets/social/og-wide.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="500"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://relique-smp.vercel.app//assets/social/og-wide.png"><meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#152030"><meta property="og:type" content="website"><meta property="og:site_name" content="Relique SMP"><meta property="og:title" content="ReliqueSmp | Semi Private"><meta name="twitter:title" content="ReliqueSmp | Semi Private"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Relique SMP"><meta property="og:description" content="Concept × Stats × Events × Weapons&#10;&#10;IP — play.reliquesmp.fun"><meta name="twitter:description" content="Concept × Stats × Events × Weapons&#10;&#10;IP — play.reliquesmp.fun"><meta property="og:url" content="https://relique-smp.vercel.app/"><meta property="og:image" content="https://relique-smp.vercel.app/assets/social/og-wide.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="500"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://relique-smp.vercel.app/assets/social/og-wide.png"><meta name="color-scheme" content="dark">
 <meta name="description" content="Rules, kit rules, ranks, charms and custom recipes for the Relique Minecraft server.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
@@ -23,7 +24,7 @@
 
 
 
-<link rel="stylesheet" href="/styles/legacy.css">
+<link rel="stylesheet" href="/styles/base.css">
 <link rel="stylesheet" href="/styles/theme.css">
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -39,13 +40,12 @@
 
 <!-- Top bar: every screen (same as index 2) -->
 <header class="nav" id="nav">
-  <a class="brand" href="#home" aria-label="Relique home"><img data-m="logo" width="239" height="88" alt="" ></a>
+  <a class="brand" href="#home" aria-label="Relique home"><img data-m="logo" src="/assets/brand/logo.png" width="239" height="88" alt="" ></a>
   <nav class="nav-links" id="navlinks" aria-label="Main" data-nav><a href="#home" data-page="home">Home</a><a href="#rules" data-page="rules">Rules</a><a href="#concept" data-page="concept">Infuse SMP S3</a><a href="#ranked" data-page="ranked">Ranked</a><a href="#cards" data-page="cards">Cards</a><a href="#weapons" data-page="weapons">Weapons</a><a href="#strength" data-page="strength">Strength</a><a href="#bizarre" data-page="bizarre">Bizarre SMP</a><a href="#recipes" data-page="recipes">Recipes</a><a href="#leaderboard" data-page="leaderboard" data-lb hidden>Activity</a><a href="#announcements" data-page="announcements">Announcements</a><a class="m-cta" href="https://discord.gg/cy3VCNRqf" target="_blank" rel="noopener"><i class="dc-ico" aria-hidden="true"></i><span>Join the Discord</span></a></nav>
   <div class="nav-tools">
     <button type="button" class="nav-icon-btn" id="themetoggle" aria-label="Switch theme" title="Switch theme">
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-      <svg class="i-pump" viewBox="0 0 24 24"><path d="M12 7.5C12 5.5 12.8 4 14.5 3" fill="none" stroke="#8bd450" stroke-width="2" stroke-linecap="round"/><path d="M12 7c-2-1.4-4.4-1.3-6.2.2C3.8 9 3 11.3 3.4 13.7c.5 3 3.2 6.3 8.6 6.3s8.1-3.3 8.6-6.3c.4-2.4-.4-4.7-2.4-6.5C16.4 5.7 14 5.6 12 7z" fill="#ff8a2a"/><path d="M8 11.5l2 2.2H6zM16 11.5l2 2.2h-4zM8.5 16.2l1.2 1 1.1-.8 1.2.8 1.1-.8 1.2 1" fill="#2a1006" stroke="#2a1006" stroke-width="1.2" stroke-linejoin="round"/></svg>
     </button>
   </div>
   <a class="btn primary sm nav-cta" href="https://discord.gg/cy3VCNRqf" target="_blank" rel="noopener" aria-label="Join the Discord" title="Join the Discord"><i class="dc-ico" aria-hidden="true"></i></a>
@@ -54,7 +54,7 @@
 
 <!-- Sidebar: desktop + Home page only. Links scroll to Home sections. -->
 <aside class="rq-rail" id="rqRail" aria-label="Home sections">
-  <a class="rq-rbrand" href="#home" aria-label="Relique home"><img data-m="logo" width="239" height="88" alt=""></a>
+  <a class="rq-rbrand" href="#home" aria-label="Relique home"><img data-m="logo" src="/assets/brand/logo.png" width="239" height="88" alt=""></a>
   <nav class="rq-rnav" id="rqRnav">
     <a href="#home" data-scroll="hero">Home</a>
     <a href="#home" data-scroll="hx-info">About</a>
@@ -110,7 +110,6 @@
 </main>
 
 <footer class="foot"><div class="wrap">
-  <a href="#home" aria-label="Relique home"><img data-m="logo" loading="lazy" decoding="async" width="884" height="318" alt="" ></a>
   <p>Relique server guide. Rules and recipes are subject to change, so check back if you're unsure about something.</p>
   <a href="https://discord.gg/cy3VCNRqf" target="_blank" rel="noopener">Join the Discord</a>
 </div></footer>

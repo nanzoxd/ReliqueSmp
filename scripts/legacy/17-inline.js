@@ -114,7 +114,7 @@ const INFO_SVG = '<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d=
 const DL_SVG = '<svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M5 1h2v5h2v1H8v1H7v1H5V8H4V7H3V6h2zM1 10h10v1H1z" fill="currentColor"/></svg>';
 let atlasImgP = null;
 const loadImg = (src, cors) => new Promise(res => { const i = new Image(); if (cors) i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
-const getAtlasImg = () => atlasImgP || (atlasImgP = loadImg('/textures/atlas.png'));
+const getAtlasImg = () => atlasImgP || (atlasImgP = loadImg('/assets/textures/atlas.png'));
 async function drawItemIcon(ctx, item, x, y, size) {
   ctx.imageSmoothingEnabled = false;
   const id = item.icon || item.id;
@@ -400,7 +400,7 @@ function fetchLive() {
   return fetch((window.RQ_API_URL || '/relique') + '/api/recipes?_=' + Date.now(), { cache: 'no-store', headers: { Accept: 'application/json' }, signal: ctl ? ctl.signal : undefined })
     .then(r => { clearTimeout(tm); return r.ok ? r.json() : null; }).catch(() => { clearTimeout(tm); return null; });
 }
-const atlasP = fetch('/textures/index.json').then(r => r.ok ? r.json() : null).catch(() => null);
+const atlasP = fetch('/assets/textures/index.json').then(r => r.ok ? r.json() : null).catch(() => null);
 Promise.all([atlasP, fetchLive()]).then(res => { ATLAS = res[0]; init(res[1]); });
 function init(live) {
 const list = document.getElementById('rc-list');
